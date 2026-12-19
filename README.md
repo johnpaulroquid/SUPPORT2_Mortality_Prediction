@@ -19,13 +19,13 @@ streamlit run app/app.py             # demo app
 | 3 Preprocessing, EDA, features | `notebooks/02_preprocessing_eda_features.ipynb`, `src/features.py` |
 | 4 Models | `notebooks/03_modeling.ipynb`, `src/models.py`, `src/train.py`, `models/` |
 | 5 Explainability, risks, fairness | `notebooks/04_explainability_fairness.ipynb` |
-| 6 Presentations | `reports/Technical_Deck_SUPPORT2.pptx`, `reports/Business_Deck_SUPPORT2.pptx` |
+| 6 Presentations | two decks (Technical and Business), submitted separately and not stored in this repo |
 | 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py`, `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md`, screenshots in `docs/demo/` |
 | Everything for Steps 1-5 in one notebook | `notebooks/SUPPORT2_Capstone_Steps1-5_Complete.ipynb` |
 | Plain-language guide | `notebooks/SUPPORT2_Steps1-4_Study_Guide.ipynb` |
 
 ## Repository layout
-`src/` pipeline code, `notebooks/`, `app/`, `models/` (saved pipelines, `metrics.csv`, `model_config.json`), `data/` (raw and processed), `docs/`, `reports/` (figures, decks, report), `scripts/` (notebook builders).
+`src/` pipeline code, `notebooks/`, `app/`, `models/` (saved pipelines, `metrics.csv`, `model_config.json`), `data/` (raw and processed), `docs/`, `images/` (all figures), `reports/` (final report), `scripts/` (notebook builders).
 
 ## Design choices
 Day-3 prediction point; 17 leakage columns excluded; race, income and education not used as predictors (audited instead); zeros in vital signs treated as missing; 80/20 stratified split with seed 42; test set used once.

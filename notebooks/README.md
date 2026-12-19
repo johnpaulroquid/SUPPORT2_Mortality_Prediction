@@ -1,0 +1,14 @@
+# notebooks
+
+Jupyter notebooks covering problem framing, data exploration, preprocessing, model development, evaluation, and explainability and fairness analysis for the SUPPORT2 project.
+
+| Notebook | Content |
+|---|---|
+| `SUPPORT2_Capstone_Steps1-5_Complete.ipynb` | Main notebook: Steps 1 to 5 in one file, runs top to bottom in about 2 minutes |
+| `01_problem_framing_and_data.ipynb` | Steps 1 and 2 |
+| `02_preprocessing_eda_features.ipynb` | Step 3 |
+| `03_modeling.ipynb` | Step 4 |
+| `04_explainability_fairness.ipynb` | Step 5 (SHAP, LIME, PDP, fairness audit) |
+| `SUPPORT2_Steps1-4_Study_Guide.ipynb` | Plain-language walkthrough |
+
+A Google Colab version that downloads the data itself is in `../colab/`.
