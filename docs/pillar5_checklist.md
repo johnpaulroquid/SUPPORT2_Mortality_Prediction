@@ -1,0 +1,27 @@
+# Pillar 5 checklist (summarised from the course page)
+Due Dec 20, 4:29 pm. One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus coding files, named Your_Name_Assignment name.
+
+## Step 1: Problem framing (10)
+- [x] Problem statement, task type, technical metrics, business KPIs
+## Step 2: Data (10)
+- [x] Cited source, feature types, missing values, outliers, distributions
+- [x] Data dictionary (variables, types, units, allowed values)
+## Step 3: Preprocessing, EDA, features (10)
+- [x] Nulls, duplicates, outliers; scaling, encoding, domain features
+- [x] EDA visuals and correlations
+- [x] Feature selection, PCA (t-SNE/UMAP if needed)
+## Step 4: Models (20)
+- [x] Multiple tuned models, metric comparison, saved models/configs
+## Step 5: Ethics and bias (20)
+- [x] SHAP/LIME/PDP/ICE; imbalance, leakage, overfitting
+- [x] Fairness metrics across sensitive groups; mitigations
+## Step 6: Presentations (10)
+- [x] Technical deck, 8-12 slides
+- [x] Business deck, 8-12 slides (ROI, risks, strategy)
+## Step 7: GitHub (15)
+- [ ] Public repo (prepared locally; push pending): src/, notebooks/, data/, models/
+- [x] README, requirements.txt, final report, reproducible code, clean commits
+## Optional
+- [x] Deployment (Streamlit app + guide); demo media pending
+- [ ] GenAI use, documented with demo video
+- [ ] Bonus (+5): creative, well-presented submission

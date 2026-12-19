@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SUPPORT</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+</head>
+<body>
+<h1 id="support-datasets-datasets-archived-at-icpsr">SUPPORT Datasets | <a href="http://webapp.icpsr.umich.edu/cocoon/ICPSR-STUDY/02957.xml">Datasets Archived at ICPSR</a></h1>
+<p>The <code>support</code> dataset is a random sample of 1000 patients from Phases I &amp; II of SUPPORT (Study to Understand Prognoses Preferences Outcomes and Risks of Treatment). This dataset is very good for learning how to fit highly nonlinear predictor effects, imputing missing data, and for modeling 4 types of response variables:</p>
+<ul>
+<li>Binary (hospital death)</li>
+<li>Ordinal (severe functional disability - see below)</li>
+<li>Continuous (total hospital costs or possibly study length of stay)</li>
+<li>Time until event (death) with waning effects of baseline physiologic variables over time. Patients are followed up to 5.56 years.</li>
+</ul>
+<p>See the following reference for more information about the SUPPORT study (funded by the Robert Wood Johnson Foundation): Knaus WA, Harrell FE, Lynn J <em>et al</em>. (1995): The SUPPORT prognostic model: Objective estimates of survival for seriously ill hospitalized adults. <em>Annals of Internal Medicine</em> 122:191-203.</p>
+<p>You may want to use the following normal values that have been found to be satisfactory in imputing missing baseline physiologic data:</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Baseline Variable</em></th>
+<th><em>Normal Fill-in Value</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Serum albumin</td>
+<td>3.5</td>
+</tr>
+<tr class="even">
+<td>PaO<sub>2</sub>/FiO<sub>2</sub> ratio (<code>pafi</code>)</td>
+<td>333.3</td>
+</tr>
+<tr class="odd">
+<td>Bilirubin</td>
+<td>1.01</td>
+</tr>
+<tr class="even">
+<td>Creatinine</td>
+<td>1.01</td>
+</tr>
+<tr class="odd">
+<td>BUN</td>
+<td>6.51</td>
+</tr>
+<tr class="even">
+<td>White blood count</td>
+<td>9 (thousands)</td>
+</tr>
+<tr class="odd">
+<td>Urine output</td>
+<td>2502</td>
+</tr>
+</tbody>
+</table>
+<p>The ordinal functional disability variable <code>sfdm2</code> has the following levels (in order):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><em>Level</em></th>
+<th><em>Meaning</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Patient lived 2 months to be able to get 2 month interview, and from this interview there were no signs of moderate to severe functional disability</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Patient was unable to do 4 or more activities of daily living at month 2 after study entry. If the patient was not interviewed but the patient’s surrogate was, the cutoff for disability was ADL ³ 5</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Sickness Impact Profile total score at 2 months ³ 30</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Patient intubated or in coma at 2 months</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Patient died before 2 months after study entry</td>
+</tr>
+</tbody>
+</table>
+<p>There are 159 patients surviving 2 months for whom there were nopatient or surrogate interviews. These patients have missing <code>sfdm2</code>.</p>
+<h2 id="support2-dataset"><code>support2</code> Dataset</h2>
+<p>Data for all 9105 SUPPORT patients are available. These files contains all variables in the above <code>support</code> plus the following (see variable labels for more documentation). As before, most of the patient assessments are made on the patient’s third study day.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>Variable</em></th>
+<th><em>Meaning</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sps</td>
+<td>SUPPORT day 3 physiology score</td>
+</tr>
+<tr class="even">
+<td>aps</td>
+<td>APACHE III day 3 physiology score</td>
+</tr>
+<tr class="odd">
+<td>surv2m</td>
+<td>SUPPORT model 2-month survival estimate</td>
+</tr>
+<tr class="even">
+<td>surv6m</td>
+<td>SUPPORT model 6-month survival estimate</td>
+</tr>
+<tr class="odd">
+<td>hday</td>
+<td>Day in hospital at which patient entered study</td>
+</tr>
+<tr class="even">
+<td>diabetes</td>
+<td>Diabetes as a comorbidity</td>
+</tr>
+<tr class="odd">
+<td>dementia</td>
+<td>Dementia as a comorbidity</td>
+</tr>
+<tr class="even">
+<td>ca</td>
+<td>Patient has cancer</td>
+</tr>
+<tr class="odd">
+<td>prg2m</td>
+<td>Physician’s 2-month survival estimate for pt.</td>
+</tr>
+<tr class="even">
+<td>prg6m</td>
+<td>Physician’s 6-month survival estimate for pt.</td>
+</tr>
+<tr class="odd">
+<td>dnr</td>
+<td>Patient had DNR order</td>
+</tr>
+<tr class="even">
+<td>dnrday</td>
+<td>Day of DNR order (&lt;0 if before study)</td>
+</tr>
+</tbody>
+</table>
+<p>To develop models without using findings from previous models, be sure not to use <code>aps, sps, surv2m, surv6m</code> as predictors. You also will probably not want to use <code>prg2m, prg6m, dnr, dnrday</code>.</p>
+</body>
+</html>
