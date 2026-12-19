@@ -11,4 +11,4 @@ Jupyter notebooks covering problem framing, data exploration, preprocessing, mod
 | `04_explainability_fairness.ipynb` | Step 5 (SHAP, LIME, PDP, fairness audit) |
 | `SUPPORT2_Steps1-4_Study_Guide.ipynb` | Plain-language walkthrough |
 
-A Google Colab version that downloads the data itself is in `../colab/`, as a clean notebook and an executed copy (`SUPPORT2_Capstone_Colab_executed.ipynb`) with saved outputs.
+A Google Colab notebook that downloads the data itself is in `../colab/`, as a clean notebook and an executed copy (`SUPPORT2_Capstone_Colab_executed.ipynb`) with saved outputs.
