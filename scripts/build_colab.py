@@ -26,15 +26,15 @@ for c in B.C:
 REPL = [
  # title cell
  ("(the tuning cell in Step 4 takes about 3 minutes).", "(the tuning cell in Step 4 is the slowest step; see the note at the top of the notebook)."),
- ("Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics.", "Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics. The data originate from the SUPPORT study (SUPPORT Investigators, 1995); the full reference list (APA 7th edition) is at the end of the notebook."),
+ ("Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics.", "Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics. The data originate from the SUPPORT study (SUPPORT Principal Investigators, 1995); the full reference list (APA 7th edition) is at the end of the notebook."),
  # Step 1
  ("so that care teams can prioritise early palliative-care review and goals-of-care discussions.", "so that care teams can prioritize early palliative-care review and goals-of-care discussions. The prediction target follows the original SUPPORT prognostic model, which estimated survival for seriously ill hospitalized adults (Knaus et al., 1995)."),
  ("so predicted risks must match observed rates.", "so predicted risks must match observed rates (Brier, 1950; Naeini et al., 2015)."),
  ("It is not a predictor but is used as a yardstick.", "It is not a predictor but is used as a yardstick (Knaus et al., 1995)."),
- ("from five US teaching hospitals, so results demonstrate a method and are not a deployable model.", "from five US teaching hospitals (SUPPORT Investigators, 1995), so results demonstrate a method and are not a deployable model."),
+ ("from five US teaching hospitals, so results demonstrate a method and are not a deployable model.", "from five US teaching hospitals (SUPPORT Principal Investigators, 1995), so results demonstrate a method and are not a deployable model."),
  ("they are kept to audit fairness in Step 5.", "they are kept to audit fairness in Step 5 (Hardt et al., 2016; Obermeyer et al., 2019)."),
  # Step 2
- ("Reference: Knaus WA, Harrell FE, Lynn J, et al. (1995). The SUPPORT prognostic model: Objective estimates of survival for seriously ill hospitalized adults. *Annals of Internal Medicine, 122*, 191-203.", "The dataset derives from the SUPPORT study of 9,105 seriously ill adults at five US teaching hospitals (SUPPORT Investigators, 1995); the associated prognostic model is described by Knaus et al. (1995)."),
+ ("Reference: Knaus WA, Harrell FE, Lynn J, et al. (1995). The SUPPORT prognostic model: Objective estimates of survival for seriously ill hospitalized adults. *Annals of Internal Medicine, 122*, 191-203.", "The dataset derives from the SUPPORT study of 9,105 seriously ill adults at five US teaching hospitals (SUPPORT Principal Investigators, 1995); the associated prognostic model is described by Knaus et al. (1995)."),
  ("because a missing test can itself carry information.", "because a missing test can itself carry information (Little & Rubin, 2019)."),
  ("A model that used them would look better but could not be used on day 3.", "A model that used them would look better but could not be used on day 3, which is an instance of target leakage (Kaufman et al., 2012)."),
  # Step 3
@@ -100,7 +100,7 @@ Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Kat
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems, 30*, 4765-4774.
 
-Naeini, M. P., Cooper, G. F., & Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning. In *Proceedings of the Twenty-Ninth AAAI Conference on Artificial Intelligence* (pp. 2901-2907). AAAI Press.
+Naeini, M. P., Cooper, G. F., & Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning. In *Proceedings of the Twenty-Ninth AAAI Conference on Artificial Intelligence* (pp. 2901-2907). AAAI Press. https://doi.org/10.1609/aaai.v29i1.9602
 
 Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. *Science, 366*(6464), 447-453. https://doi.org/10.1126/science.aax2342
 
@@ -108,7 +108,7 @@ Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O.,
 
 Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any classifier. In *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 1135-1144). ACM. https://doi.org/10.1145/2939672.2939778
 
-SUPPORT Investigators. (1995). A controlled trial to improve care for seriously ill hospitalized patients: The Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatments (SUPPORT). *JAMA, 274*(20), 1591-1598. https://doi.org/10.1001/jama.274.20.1591
+SUPPORT Principal Investigators. (1995). A controlled trial to improve care for seriously ill hospitalized patients: The Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatments (SUPPORT). *JAMA, 274*(20), 1591-1598. https://doi.org/10.1001/jama.274.20.1591
 
 Vanderbilt University Department of Biostatistics. (n.d.). *Vanderbilt biostatistics datasets: SUPPORT2* [Data set]. https://hbiostat.org/data
 """
