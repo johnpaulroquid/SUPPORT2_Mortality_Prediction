@@ -20,7 +20,7 @@ streamlit run app/app.py             # demo app
 | 4 Models | `notebooks/03_modeling.ipynb`, `src/models.py`, `src/train.py`, `models/` |
 | 5 Explainability, risks, fairness | `notebooks/04_explainability_fairness.ipynb` |
 | 6 Presentations | `reports/Technical_Deck_SUPPORT2.pptx`, `reports/Business_Deck_SUPPORT2.pptx` |
-| 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py`, `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md` |
+| 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py`, `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md`, screenshots in `docs/demo/` |
 | Plain-language guide | `notebooks/SUPPORT2_Steps1-4_Study_Guide.ipynb` |
 
 ## Repository layout

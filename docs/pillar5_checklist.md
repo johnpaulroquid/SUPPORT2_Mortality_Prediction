@@ -22,6 +22,6 @@ Due Dec 20, 4:29 pm. One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus c
 - [ ] Public repo (prepared locally; push pending): src/, notebooks/, data/, models/
 - [x] README, requirements.txt, final report, reproducible code, clean commits
 ## Optional
-- [x] Deployment (Streamlit app + guide); demo media pending
-- [ ] GenAI use, documented with demo video
+- [x] Deployment (Streamlit app + guide, screenshots in docs/demo)
+- [ ] GenAI use documented (docs/GENAI_USE.md written; demo video still to be recorded by the student)
 - [ ] Bonus (+5): creative, well-presented submission

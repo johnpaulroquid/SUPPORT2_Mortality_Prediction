@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 warnings.filterwarnings("ignore")
 
+import altair as alt
 import joblib
 import numpy as np
 import pandas as pd
@@ -92,9 +93,17 @@ with c2:
     sv = explainer(Z)
     vals = sv.values[0] if sv.values.ndim == 2 else sv.values[0, :, 1]
     s = pd.Series(vals, index=Z.columns)
-    top = s.reindex(s.abs().sort_values(ascending=False).index[:8])[::-1]
+    top = s.reindex(s.abs().sort_values(ascending=False).index[:8])
+    chart_df = pd.DataFrame({"feature": top.index, "effect": top.values,
+                             "direction": np.where(top.values > 0, "raises estimate", "lowers estimate")})
     st.subheader("What pushed the estimate up or down")
-    st.bar_chart(top.rename("effect on risk (log-odds)"), horizontal=True)
+    st.altair_chart(
+        alt.Chart(chart_df).mark_bar().encode(
+            x=alt.X("effect:Q", title="effect on risk (log-odds)"),
+            y=alt.Y("feature:N", sort=list(top.index), title=None),
+            color=alt.Color("direction:N", scale=alt.Scale(domain=["raises estimate", "lowers estimate"], range=["#E4572E", "#1F8A8A"]), legend=alt.Legend(title=None, orient="bottom")),
+            tooltip=["feature", alt.Tooltip("effect:Q", format=".3f")]),
+        width="stretch")
     st.caption("Positive bars raise the estimate, negative bars lower it (SHAP values). "
                "'missingindicator_*' means that test was not recorded; this can itself signal severity in this dataset.")
 
