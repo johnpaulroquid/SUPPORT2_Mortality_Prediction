@@ -21,6 +21,8 @@ Due Dec 20, 4:29 pm. One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus c
 ## Step 7: GitHub (15)
 - [x] Public repo pushed: https://github.com/johnpaulroquid/SUPPORT2_Mortality_Prediction: src/, notebooks/, data/, models/
 - [x] README, requirements.txt, final report, reproducible code, clean commits
+- [x] Folder READMEs (src, data, notebooks, reports, images); decks kept out of GitHub (submitted separately)
+- [x] Google Colab notebook with APA 7 in-text citations and reference list: `colab/SUPPORT2_Capstone_Colab.ipynb` (clean) and `colab/SUPPORT2_Capstone_Colab_executed.ipynb` (run end to end, N_ITER=10, 36 code cells, 0 errors)
 ## Optional
 - [x] Deployment (Streamlit app + guide, screenshots in docs/demo)
 - [ ] GenAI use documented (docs/GENAI_USE.md written; demo video still to be recorded by the student)
