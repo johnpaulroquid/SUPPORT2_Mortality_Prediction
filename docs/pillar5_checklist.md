@@ -19,7 +19,7 @@ Due Dec 20, 4:29 pm. One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus c
 - [x] Technical deck, 8-12 slides
 - [x] Business deck, 8-12 slides (ROI, risks, strategy)
 ## Step 7: GitHub (15)
-- [ ] Public repo (prepared locally; push pending): src/, notebooks/, data/, models/
+- [x] Public repo pushed: https://github.com/johnpaulroquid/SUPPORT2_Mortality_Prediction: src/, notebooks/, data/, models/
 - [x] README, requirements.txt, final report, reproducible code, clean commits
 ## Optional
 - [x] Deployment (Streamlit app + guide, screenshots in docs/demo)
