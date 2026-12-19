@@ -46,7 +46,7 @@ Five model families and a prior-probability baseline were tuned with 30-configur
 | **LightGBM** | **0.774** | **0.785** | **0.765 to 0.806** | **0.188** |
 | Neural network (MLP) | 0.767 | 0.767 | 0.747 to 0.789 | 0.195 |
 
-The three tree-based models are statistically indistinguishable from one another and beat logistic regression by 0.015 to 0.018 AUC. Cross-validation and test results agree closely. Against the SUPPORT model on the same 1,820 test patients, LightGBM is 0.004 AUC lower (interval -0.019 to +0.011), so it matches the benchmark.
+The three tree-based models are statistically indistinguishable from one another and beat logistic regression by 0.015 to 0.018 AUC. Cross-validation and test results agree closely. Against the SUPPORT model on the same 1,821 test patients, LightGBM is 0.004 AUC lower (interval -0.019 to +0.011), so it matches the benchmark.
 
 **Operating points (LightGBM, test set).** Reviewing the top 10% of patients by predicted risk gives precision 0.91 and recall 0.19; the top 20% gives 0.85 and 0.36; the top 30% gives 0.80 and 0.51 (base rate 0.47).
 
