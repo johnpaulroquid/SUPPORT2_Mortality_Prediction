@@ -114,9 +114,9 @@ Vanderbilt University Department of Biostatistics. (n.d.). *Vanderbilt biostatis
 """
 
 intro = md("""
-# SUPPORT2 capstone (Google Colab version)
+# SUPPORT2 capstone
 
-This is the Colab-ready copy of the Steps 1 to 5 notebook. It downloads the dataset itself, so there is nothing to upload.
+This notebook downloads the dataset itself, so there is nothing to upload.
 
 **How to run**
 1. Menu: **Runtime > Run all** (or run the cells one by one). The first cell installs two extra libraries (`shap`, `lime`); everything else is already in Colab.
