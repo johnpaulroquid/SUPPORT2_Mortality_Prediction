@@ -25,5 +25,5 @@ Due Jan 1 (extended from Dec 20, 4:29 pm; confirm the cut-off time). One attempt
 - [x] Google Colab notebook with APA 7 in-text citations and reference list: `colab/SUPPORT2_Capstone_Colab.ipynb` (clean) and `colab/SUPPORT2_Capstone_Colab_executed.ipynb` (run end to end, N_ITER=10, 36 code cells, 0 errors)
 ## Optional
 - [x] Deployment (Streamlit app + guide, screenshots in docs/demo)
-- [ ] GenAI use documented (docs/GENAI_USE.md written; demo video still to be recorded by the student)
+- [x] GenAI use statement written (docs/GENAI_USE.md); demo video not planned (optional)
 - [ ] Bonus (+5): creative, well-presented submission
