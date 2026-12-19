@@ -1,5 +1,5 @@
 # Pillar 5 checklist (summarised from the course page)
-Due Dec 20, 4:29 pm. One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus coding files, named Your_Name_Assignment name.
+Due Jan 1 (extended from Dec 20, 4:29 pm; confirm the cut-off time). One attempt. 100 points. Upload .pdf/.doc/.ppt/.pptx plus coding files, named Your_Name_Assignment name.
 
 ## Step 1: Problem framing (10)
 - [x] Problem statement, task type, technical metrics, business KPIs
