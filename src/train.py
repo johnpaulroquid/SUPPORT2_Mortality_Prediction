@@ -1,6 +1,9 @@
 """Tune every model with cross-validation on the training set, then score the held-out test set.
 
-Run from the project root:  python -m src.train [--n-iter 30] [--normal-fill]
+Run from the project root:  python -m src.train [--n-iter 30] [--normal-fill] [--params-json best_params.json]
+
+--params-json refits every model with fixed settings (a JSON file {model: {"clf__param": value}})
+instead of searching, for example the settings chosen by the Colab notebook run.
 """
 import argparse
 import json
@@ -31,7 +34,8 @@ def _native(v):
     return v
 
 
-def main(n_iter=30, normal_fill=False, n_jobs=-1):
+def main(n_iter=30, normal_fill=False, n_jobs=-1, params_json=None):
+    fixed = json.loads(open(params_json).read()) if params_json else None
     if not (C.PROCESSED_DIR / "train.csv").exists():
         save_processed()
     train, test = load_processed()
@@ -44,7 +48,15 @@ def main(n_iter=30, normal_fill=False, n_jobs=-1):
     rows, cfg, preds = [], {}, {}
     for name, (pipe, space) in model_zoo(normal_fill).items():
         t0 = time.time()
-        if space:
+        if space and fixed is not None:
+            from sklearn.base import clone
+            from sklearn.model_selection import cross_validate
+            best = clone(pipe).set_params(**fixed[name]).fit(X_tr, y_tr)
+            r = cross_validate(clone(pipe).set_params(**fixed[name]), X_tr, y_tr, cv=cv, scoring=scoring)
+            cv_row = {"cv_roc_auc": r["test_roc_auc"].mean(), "cv_roc_auc_sd": r["test_roc_auc"].std(),
+                      "cv_pr_auc": r["test_pr_auc"].mean(), "cv_brier": -r["test_neg_brier"].mean()}
+            params = {k: _native(v) for k, v in fixed[name].items()}
+        elif space:
             search = RandomizedSearchCV(pipe, space, n_iter=n_iter, scoring=scoring, refit="roc_auc",
                                         cv=cv, n_jobs=n_jobs, random_state=C.SEED, error_score="raise")
             search.fit(X_tr, y_tr)
@@ -75,6 +87,7 @@ def main(n_iter=30, normal_fill=False, n_jobs=-1):
     res.to_csv(C.MODELS_DIR / "metrics.csv", index=False)
     pd.DataFrame(preds, index=X_te.index).to_csv(C.MODELS_DIR / "test_predictions.csv")
     cfg["_run"] = {"seed": C.SEED, "cv_folds": 5, "n_iter": n_iter, "normal_fill": normal_fill,
+                   "settings_source": params_json or "RandomizedSearchCV",
                    "train_rows": len(train), "test_rows": len(test), "target": C.TARGET,
                    "horizon_days": C.HORIZON_DAYS, "features": C.BASE_FEATURES,
                    "versions": {"python": platform.python_version(), "sklearn": sklearn.__version__,
@@ -88,5 +101,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-iter", type=int, default=30)
     ap.add_argument("--normal-fill", action="store_true")
+    ap.add_argument("--params-json", default=None, help="refit with fixed settings from this JSON file instead of searching")
     a = ap.parse_args()
-    main(a.n_iter, a.normal_fill)
+    main(a.n_iter, a.normal_fill, params_json=a.params_json)

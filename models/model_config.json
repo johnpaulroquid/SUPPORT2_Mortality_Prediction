@@ -21,13 +21,13 @@
   },
   "xgboost": {
     "best_params": {
-      "clf__colsample_bytree": 0.6762844281670846,
-      "clf__learning_rate": 0.024918939689346737,
-      "clf__max_depth": 4,
-      "clf__min_child_weight": 9,
-      "clf__n_estimators": 467,
-      "clf__reg_lambda": 0.354966998376809,
-      "clf__subsample": 0.6479461469334731
+      "clf__colsample_bytree": 0.9162213204002109,
+      "clf__learning_rate": 0.018891200276189388,
+      "clf__max_depth": 5,
+      "clf__min_child_weight": 1,
+      "clf__n_estimators": 609,
+      "clf__reg_lambda": 3.274455135371413,
+      "clf__subsample": 0.6028265220878869
     },
     "n_iter": 30
   },
@@ -59,6 +59,7 @@
     "cv_folds": 5,
     "n_iter": 30,
     "normal_fill": false,
+    "settings_source": "models/best_params.json",
     "train_rows": 7284,
     "test_rows": 1821,
     "target": "died_180d",
