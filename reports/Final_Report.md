@@ -41,8 +41,8 @@ Five model families and a prior-probability baseline were tuned with 30-configur
 |---|---|---|---|---|
 | Baseline (prior) | 0.500 | 0.500 | n/a | 0.249 |
 | Logistic regression | 0.765 | 0.768 | 0.748 to 0.788 | 0.195 |
-| Random forest | 0.770 | 0.782 | 0.762 to 0.803 | 0.193 |
-| XGBoost | 0.773 | 0.783 | 0.763 to 0.804 | 0.188 |
+| Random forest | 0.770 | 0.783 | 0.762 to 0.803 | 0.193 |
+| XGBoost | 0.773 | 0.785 | 0.765 to 0.806 | 0.187 |
 | **LightGBM** | **0.774** | **0.785** | **0.765 to 0.806** | **0.188** |
 | Neural network (MLP) | 0.767 | 0.767 | 0.747 to 0.789 | 0.195 |
 
@@ -54,7 +54,7 @@ The three tree-based models are statistically indistinguishable from one another
 
 **Explainability.** SHAP identifies coma score, whether the patient-reported daily-living score was missing, age, cancer status, daily-living score, hospital day at entry and creatinine as the main drivers. Directions are clinically sensible. LIME names overlapping drivers for individual patients, and partial dependence and ICE plots show smooth, similar effects across patients. The second-largest driver is a missing-data flag, which probably means the patient could not be interviewed. It reflects data collection in the 1990s and should be re-examined before any real use.
 
-**Risks.** Classes are nearly balanced and class weighting changes CV AUC by 0.0001. Leakage was demonstrated by adding forbidden columns (section 3). Random forest overfits the training data (train AUC 0.935 versus test 0.782) but held-out scores agree for every model.
+**Risks.** Classes are nearly balanced and class weighting changes CV AUC by 0.0001. Leakage was demonstrated by adding forbidden columns (section 3). Random forest overfits the training data (train AUC 0.935 versus test 0.783) but held-out scores agree for every model.
 
 **Fairness.** Using out-of-fold predictions on all 9,105 patients and a top-20% flag rule, calibration gaps are under 0.01 for sex, race groups and age bands. AUC is similar across groups (0.76 to 0.81). The highest-income group is over-predicted by 4 percentage points (46% predicted versus 42% observed). True-positive rates differ by age (0.30 for patients 50 or younger, 0.40 for those over 75) because actual risk differs. The remaining features can predict race with AUC 0.66, so proxy information exists, but adding race, income and education changes AUC by only -0.0002. A group-specific-threshold mitigation narrowed the age TPR gap (0.115 to 0.073) mostly by raising the bar for the oldest patients, so it is not recommended. Asian, Hispanic and other race groups were too small to assess individually.
 
