@@ -13,7 +13,7 @@ def post(url,data):
     try: return json.load(urllib.request.urlopen(r,timeout=300))
     except urllib.error.HTTPError as e: return {"status":e.code,"detail":json.load(e)}
 def chat(msgs):
-    return post("http://localhost:11434/api/chat",{"model":"qwen2.5:7b","messages":msgs,"tools":tools,"stream":False,"options":{"temperature":0,"num_ctx":8192}})["message"]
+    return post("http://127.0.0.1:11434/api/chat",{"model":"qwen2.5:7b","messages":msgs,"tools":tools,"stream":False,"options":{"temperature":0,"num_ctx":8192}})["message"]
 def run(user):
     msgs=[{"role":"system","content":sysmsg},{"role":"user","content":user}]
     for _ in range(4):

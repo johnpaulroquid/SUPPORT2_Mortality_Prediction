@@ -1,5 +1,6 @@
 {
   "name": "SUPPORT2 mortality-risk assistant (research demo)",
+  "id": "f7ew4ByDEezgx5eV",
   "nodes": [
     {
       "parameters": {
@@ -9,7 +10,9 @@
           "inputPlaceholder": "Describe the patient (age, sex, disease group, cancer status, vitals, coma score ...)",
           "showWelcomeScreen": false,
           "initialMessages": "Research demonstration of a 180-day mortality model (SUPPORT2, 1989-1994). Not clinically validated; advisory only. Describe a patient using day-3 information and I will extract the fields, confirm them with you, and call the model."
-        }
+        },
+        "public": true,
+        "authentication": "none"
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.1,
@@ -30,7 +33,7 @@
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3,
+      "typeVersion": 2.2,
       "position": [
         320,
         0
@@ -77,7 +80,7 @@
       "parameters": {
         "toolDescription": "Estimate the 180-day death risk for one patient using the SUPPORT2 LightGBM model. Send ONE JSON object as the body. Required fields: age (number 18-110), sex ('male' or 'female'), dzgroup (one of 'ARF/MOSF w/Sepsis','CHF','COPD','Cirrhosis','Coma','Colon Cancer','Lung Cancer','MOSF w/Malig'), ca ('no','yes' or 'metastatic'), num_co (integer 0-9 comorbidities), scoma (coma score 0-100), hday (integer 1-100, day in hospital at study entry), meanbp (mean blood pressure mmHg 20-180), hrt (heart rate 30-220), resp (respiratory rate 5-70), temp (temperature in Celsius 32-42). Optional fields, include ONLY if the user gave them: diabetes (0 or 1), dementia (0 or 1), wblc (0-100), pafi (40-800), alb (1-6 g/dL), bili (0.1-40 mg/dL), crea (0.2-15 mg/dL), sod (110-175), ph (6.8-7.8), glucose (20-800), bun (1-200), urine (0-8000 mL/day), adlp (0-7), adls (0-7), adlsc (0-7). No other fields are allowed. Returns risk_180d (probability), the top SHAP drivers, missing_fields and a disclaimer.",
         "method": "POST",
-        "url": "http://localhost:8000/predict",
+        "url": "http://127.0.0.1:8000/predict",
         "sendBody": true,
         "specifyBody": "model"
       },
@@ -94,7 +97,7 @@
       "parameters": {
         "toolDescription": "Get information about the model: target, input features, test metrics (ROC-AUC, Brier score), the 1995 SUPPORT benchmark, data source and the disclaimer. Takes no parameters.",
         "method": "GET",
-        "url": "http://localhost:8000/model-info"
+        "url": "http://127.0.0.1:8000/model-info"
       },
       "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
       "typeVersion": 1.1,

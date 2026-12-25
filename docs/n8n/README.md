@@ -38,7 +38,7 @@ brew install ollama && ollama serve &      # or the Ollama app
 ollama pull qwen2.5:7b                     # 4.7 GB, tool-calling model
 ```
 
-Import `support2_agent_ollama.workflow.json`, and make sure the **Ollama Chat Model** node uses an Ollama credential with base URL `http://localhost:11434` (no key). If n8n runs in Docker, use `http://host.docker.internal:11434` and `:8000`.
+Import `support2_agent_ollama.workflow.json`, and make sure the **Ollama Chat Model** node uses an Ollama credential with base URL `http://127.0.0.1:11434` (no key). If n8n runs in Docker, use `http://host.docker.internal:11434` and `:8000`.
 
 ### What was tested
 `check_local_agent.py` replays the workflow's system prompt and tool description against the real model and the real API (the n8n chat window itself needs a browser session). Results with `qwen2.5:7b`, temperature 0:
@@ -52,5 +52,11 @@ Import `support2_agent_ollama.workflow.json`, and make sure the **Ollama Chat Mo
 
 **Take-away.** A 7B local model is good enough to demonstrate the flow on complete descriptions, but it is unreliable on incomplete or ambiguous ones, and it changes behaviour with small prompt edits. The API validation and the "values sent to the model" list are the safety net. For anything beyond a demonstration use a stronger model (the Anthropic version, or a larger Ollama model such as `qwen2.5:14b`), or replace the free-form agent with a fixed extract, check-all-fields, then call pipeline.
 
+## Troubleshooting (found while testing in n8n 2.50)
+* `ECONNREFUSED ::1:11434`: `localhost` resolved to IPv6 but Ollama listens on IPv4. Use `127.0.0.1` for Ollama and the API (the workflows already do).
+* `toolHttpRequest has a supplyData method but no execute method`: use Agent node version 2.2 (set in these files), not 3.x, with the HTTP tool nodes.
+* "Node does not have any credentials set": select a credential in the model node (Anthropic version only).
+* The chat is set to public on `127.0.0.1` only; it is not exposed outside this computer unless you expose n8n yourself.
+
 ## Status and limits
-Both workflows import into n8n 2.50.20 without errors. The Anthropic version has **not** been run with a live model (it needs your API key). Free-text extraction can misread a note (units, wrong field), which is why the agent lists the values it sent. Research demonstration only: not clinically validated, advisory only.
+Both workflows import into n8n 2.50.20 without errors. The Ollama version was run end to end through n8n's chat endpoint (88.38% for the high-risk case). The Anthropic version has **not** been run with a live model (it needs your API key). Free-text extraction can misread a note (units, wrong field), which is why the agent lists the values it sent. Research demonstration only: not clinically validated, advisory only.
