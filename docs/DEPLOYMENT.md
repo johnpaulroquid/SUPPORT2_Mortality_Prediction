@@ -30,6 +30,8 @@ returns `risk_180d` (about 0.88 for this patient), the study average (0.468), th
 
 **Input checks.** Requests are validated against clinical ranges (for example age 18 to 110, coma score 0 to 100, temperature 32 to 42 C). Unknown fields, out-of-range values and wrong categories return HTTP 422, so bad input never reaches the model. Race, income and education are not accepted: they are not predictors.
 
+Demo recording: `docs/demo/api_demo.gif` shows `/health`, a prediction for the higher-risk example (risk about 0.88 with SHAP drivers) and the validation guardrail rejecting age 5 and coma score 150 with HTTP 422.
+
 Files: `app/api.py` (endpoints and validation), `src/serving.py` (loading, scoring, SHAP), `tests/` (below).
 
 ## 2. Streamlit demo
