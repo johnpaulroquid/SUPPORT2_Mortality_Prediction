@@ -1,4 +1,5 @@
 """Model zoo and hyper-parameter search spaces."""
+from lightgbm import LGBMClassifier
 from scipy.stats import loguniform, randint, uniform
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -6,7 +7,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from xgboost import XGBClassifier
-from lightgbm import LGBMClassifier
 
 from . import config as C
 from .features import build_preprocessor

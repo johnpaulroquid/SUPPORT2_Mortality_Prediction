@@ -58,6 +58,8 @@ pip install -r requirements.txt
 python -m src.train --params-json models/best_params.json   # refit and save the models (under a minute)
 jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # regenerate notebook outputs
 streamlit run app/app.py             # demo app
+uvicorn app.api:app --port 8000       # API (docs at /docs); needs requirements-api.txt
+pytest                                # tests
 ```
 
 ## Where things are
@@ -68,7 +70,7 @@ streamlit run app/app.py             # demo app
 | 4 Models | `notebooks/03_modeling.ipynb`, `src/models.py`, `src/train.py`, `models/` |
 | 5 Explainability, risks, fairness | `notebooks/04_explainability_fairness.ipynb` |
 | 6 Presentations | two decks (Technical and Business), submitted separately and not stored in this repo |
-| 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py`, `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md`, screenshots in `docs/demo/` |
+| 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py` (Streamlit), `app/api.py` (FastAPI), `src/serving.py`, `tests/`, `Dockerfile`, `docs/ci_workflow.yml`, `src/tracking.py` (MLflow), `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md`, screenshots in `docs/demo/` |
 | Everything for Steps 1-5 in one notebook | `notebooks/SUPPORT2_Capstone_Steps1-5_Complete.ipynb` |
 | Plain-language guide | `notebooks/SUPPORT2_Steps1-4_Study_Guide.ipynb` |
 | Google Colab notebook (downloads the data itself, APA references) | `colab/SUPPORT2_Capstone_Colab.ipynb` (clean) and `colab/SUPPORT2_Capstone_Colab_executed.ipynb` (executed on Colab with outputs, `SEED = 42`, `N_ITER = 30`, 0 errors) |

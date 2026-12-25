@@ -11,11 +11,11 @@ import platform
 import time
 
 import joblib
+import lightgbm
 import numpy as np
 import pandas as pd
 import sklearn
 import xgboost
-import lightgbm
 from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold
 
 from . import config as C
@@ -102,5 +102,9 @@ if __name__ == "__main__":
     ap.add_argument("--n-iter", type=int, default=30)
     ap.add_argument("--normal-fill", action="store_true")
     ap.add_argument("--params-json", default=None, help="refit with fixed settings from this JSON file instead of searching")
+    ap.add_argument("--mlflow", action="store_true", help="log the run to a local MLflow store (mlflow.db) after training")
     a = ap.parse_args()
     main(a.n_iter, a.normal_fill, params_json=a.params_json)
+    if a.mlflow:
+        from src.tracking import log_saved_models
+        print("MLflow run id:", log_saved_models())

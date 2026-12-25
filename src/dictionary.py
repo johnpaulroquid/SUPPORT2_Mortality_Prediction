@@ -1,5 +1,4 @@
 """Data dictionary: hand-written meaning/unit/role + ranges and missingness computed from the data."""
-import numpy as np
 import pandas as pd
 
 from . import config as C

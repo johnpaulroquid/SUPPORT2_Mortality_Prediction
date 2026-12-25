@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 reports/html/
 scripts/nb0*_decisions.json.bak
+mlflow.db
+mlruns/
+.pytest_cache/
+.ruff_cache/

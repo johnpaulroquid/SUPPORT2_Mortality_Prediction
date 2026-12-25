@@ -1,0 +1,2 @@
+# Optional experiment tracking (Step 8): python -m src.tracking
+mlflow==3.19.0

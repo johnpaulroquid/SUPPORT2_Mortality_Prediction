@@ -3,7 +3,8 @@
 Research demonstration only. Trained on 1989-1994 data; not clinically validated;
 never use to limit treatment. Run:  streamlit run app/app.py
 """
-import sys, warnings
+import sys
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
