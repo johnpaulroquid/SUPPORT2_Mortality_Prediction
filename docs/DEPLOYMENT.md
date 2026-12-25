@@ -34,6 +34,10 @@ Demo recording: `docs/demo/api_demo.gif` shows `/health`, a prediction for the h
 
 Files: `app/api.py` (endpoints and validation), `src/serving.py` (loading, scoring, SHAP), `tests/` (below).
 
+## 1b. Agent front end (n8n, optional)
+
+`docs/n8n/` contains an n8n workflow in which an Anthropic-powered agent turns a free-text case description into a `/predict` call, confirms the extracted fields with the user, and explains the result with the advisory notice. See `docs/n8n/README.md`.
+
 ## 2. Streamlit demo
 
 ```bash
