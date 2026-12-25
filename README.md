@@ -1,8 +1,56 @@
-# SUPPORT2 Capstone: 180-day mortality risk from the first three hospital days
+# SUPPORT2 Capstone: 180-Day Mortality Prediction from the First Three Hospital Days
 
-Pillar 5 capstone (PG Diploma in AI and ML). A decision-support research prototype: **not clinically validated, never for treatment decisions.**
+## Project Overview
+This project estimates the probability that a seriously ill hospitalised adult dies within 180 days, using only information recorded by study day 3. The final model is a tuned LightGBM classifier. It is a decision-support research prototype: **not clinically validated, never for treatment decisions.** Pillar 5 capstone, PG Diploma in AI and ML.
 
-**Headline result:** tuned LightGBM, held-out ROC-AUC 0.785 (95% CI 0.765 to 0.806), Brier 0.188; the 1995 SUPPORT model scores 0.790 on the same patients (difference not significant). Well calibrated across sex, race groups and age bands; see Step 5 for the one mild gap and the limits.
+## Problem Statement
+Palliative-care and goals-of-care teams have limited time and need to decide whom to see first. The objective is to rank patients by risk of death within 180 days early in the stay, with well-calibrated probabilities, and to check that the model behaves consistently across sex, race, income and age groups.
+
+## Dataset
+SUPPORT2 (Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatments), 9,105 patients from five US teaching hospitals, 1989 to 1994.
+- Source: http://hbiostat.org/data (also on the UCI repository). Data credit: Vanderbilt University Department of Biostatistics.
+- Download: `support2csv.zip` from the source above (the Colab notebook downloads it automatically). A copy is in `data/raw/`.
+- Target variable `died_180d`: 0 = alive at day 180, 1 = died within 180 days (4,265 positives, 46.8%).
+- 17 columns recorded after day 3 or containing a prognosis are excluded to prevent leakage.
+
+## Tools and Technologies
+Python 3.13, pandas, NumPy, Matplotlib, seaborn, scikit-learn, XGBoost, LightGBM, SHAP, LIME, Streamlit and Jupyter Notebook.
+
+## Machine Learning Model
+Six models were compared (majority-class baseline, logistic regression, random forest, XGBoost, LightGBM, neural network), each inside the same preprocessing pipeline and tuned with `RandomizedSearchCV` (`N_ITER = 30`, 5-fold stratified cross-validation, ROC-AUC, `SEED = 42`) on an 80% training split. **LightGBM** was chosen on the best cross-validated AUC, with a Brier score within 0.001 of the best. The 20% test set (1,821 patients) was used once.
+
+## Model Results
+Held-out test set, LightGBM: ROC-AUC 0.785 (95% CI 0.765 to 0.806), Brier score 0.188. The 1995 SUPPORT benchmark scores 0.790 on the same patients; the difference is not significant.
+
+Positive class (death within 180 days), threshold 0.5:
+- Precision: 0.71
+- Recall: 0.66
+- F1-score: 0.69
+- Accuracy: 0.71
+
+Confusion matrix (1,821 test patients):
+- True Positives: 566
+- True Negatives: 735
+- False Positives: 233
+- False Negatives: 287
+
+## Ethical AI and Fairness Audit
+An out-of-fold audit across sex, race, income and age compares AUC, calibration gap and true-positive rate when the top 20% of predicted risk is flagged. Calibration is good for every group (gap under 0.01), apart from one mild over-prediction of about 4 percentage points in the highest income group. True-positive rates differ by age mostly because real death rates differ. Asian, Hispanic and "other" patients are too few for reliable conclusions.
+
+## Limitations
+- Historical data (1989 to 1994) from five US hospitals.
+- Race and income categories are coarse and self-reported; small groups give wide intervals.
+- The model matches but does not beat the 1995 SUPPORT benchmark.
+- At the 0.5 threshold about 29% of flagged patients do not die within 180 days (233 false positives against 566 true positives), and 287 deaths are missed.
+- Needs prospective validation, clinician oversight and monitoring before any real use.
+
+## Conclusion
+Day-3 information supports a well-calibrated 180-day mortality ranking (AUC about 0.785) comparable to the SUPPORT benchmark. The project demonstrates leakage-aware modelling, honest evaluation, explainability (SHAP, LIME, partial dependence) and a group-wise fairness audit, and it states clearly that the result is a method, not clearance for clinical use.
+
+## Project Files
+- Final PDF report: `SUPPORT2_Mortality_Prediction_Final_Report.pdf` (editable copies in `reports/`)
+- Executed Jupyter notebooks: `notebooks/` and `colab/`
+- Requirements file: `requirements.txt`
 
 ## Quick start
 ```bash

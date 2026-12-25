@@ -7,6 +7,7 @@ lightgbm==4.6.0
 joblib==1.5.2
 matplotlib==3.10.6
 seaborn==0.13.2
+scipy==1.16.3
 shap==0.54.1
 lime==0.2.0.1
 streamlit==1.51.0
