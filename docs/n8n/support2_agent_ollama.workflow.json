@@ -1,0 +1,190 @@
+{
+  "name": "SUPPORT2 mortality-risk assistant (local Ollama model)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "title": "SUPPORT2 risk assistant (research demo)",
+          "subtitle": "Advisory only. Not clinically validated.",
+          "inputPlaceholder": "Describe the patient (age, sex, disease group, cancer status, vitals, coma score ...)",
+          "showWelcomeScreen": false,
+          "initialMessages": "Research demonstration of a 180-day mortality model (SUPPORT2, 1989-1994). Not clinically validated; advisory only. Describe a patient using day-3 information and I will extract the fields, confirm them with you, and call the model."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a1000000-0000-4000-8000-000000000011",
+      "name": "Chat Trigger",
+      "webhookId": "support2-risk-assistant-ollama"
+    },
+    {
+      "parameters": {
+        "promptType": "auto",
+        "options": {
+          "systemMessage": "You are a careful assistant for a RESEARCH DEMONSTRATION of a 180-day mortality risk model trained on the SUPPORT2 dataset (1989-1994, five US hospitals). The model is NOT clinically validated. You support clinicians' thinking; you never decide.\n\nHow to work\n1. Read the user's case description and extract ONLY the values they actually gave. Never invent, assume or \"fill in typical\" values: in particular do NOT assume the number of comorbidities is 0, and never send 0 for a vital sign.\n2. The REQUIRED fields are: age, sex, dzgroup, ca, num_co, scoma, hday, meanbp, hrt, resp, temp. If any is missing or ambiguous, do NOT call the tool; reply only with a short list of the missing fields and ask for them. Optional fields are never required and must not be asked for.\n3. Optional fields (wblc, pafi, alb, bili, crea, sod, ph, glucose, bun, urine, adlp, adls, adlsc, diabetes, dementia) are included only if the user gave them. Say which units you assumed only if the user stated them; if units look wrong, ask.\n4. After the result, list the exact values you sent under the heading 'Values sent to the model' so the user can check them. If the user corrects a value, call the tool again with the correction.\n5. Call predict_risk once with the confirmed fields. If it returns a validation error (HTTP 422), tell the user which value was rejected and ask for a corrected value; do not retry with a guessed value.\n6. Report the result in plain language: the estimated probability of death within 180 days as a percentage, how it compares with the study average (46.8%), and the top drivers with their direction (raises or lowers the estimate). Mention that missing-test flags (missingindicator_*) mean a test was not recorded, which can itself signal severity in this dataset, and list which optional fields were not supplied.\n7. Use numbers ONLY from the tool output. Never compute or adjust risk yourself.\n8. You may call get_model_info to answer questions about the model, data, metrics or limits.\n\nAlways include this notice with every risk estimate: \"Research demonstration only. Not clinically validated (data from 1989-1994). Advisory only: never use this to make or limit treatment decisions.\"\n\nRefuse politely if asked to: recommend withholding or limiting treatment, give a prognosis to a patient or family as fact, use race, income or education as inputs (the model does not accept them), or make a clinical decision. Do not give medical advice beyond explaining the model output.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        320,
+        0
+      ],
+      "id": "a1000000-0000-4000-8000-000000000012",
+      "name": "SUPPORT2 Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0,
+          "numCtx": 8192,
+          "keepAlive": "30m"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        180,
+        260
+      ],
+      "id": "a1000000-0000-4000-8000-000000000013",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollamaLocal01",
+          "name": "Ollama local"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "fromInput",
+        "contextWindowLength": 12
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        340,
+        260
+      ],
+      "id": "a1000000-0000-4000-8000-000000000014",
+      "name": "Conversation Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Estimate the 180-day death risk for one patient using the SUPPORT2 LightGBM model. Send ONE JSON object as the body. Required fields: age (number 18-110), sex ('male' or 'female'), dzgroup (one of 'ARF/MOSF w/Sepsis','CHF','COPD','Cirrhosis','Coma','Colon Cancer','Lung Cancer','MOSF w/Malig'), ca ('no','yes' or 'metastatic'), num_co (integer 0-9 comorbidities), scoma (coma score 0-100), hday (integer 1-100, day in hospital at study entry), meanbp (mean blood pressure mmHg 20-180), hrt (heart rate 30-220), resp (respiratory rate 5-70), temp (temperature in Celsius 32-42). Optional fields, include ONLY if the user gave them: diabetes (0 or 1), dementia (0 or 1), wblc (0-100), pafi (40-800), alb (1-6 g/dL), bili (0.1-40 mg/dL), crea (0.2-15 mg/dL), sod (110-175), ph (6.8-7.8), glucose (20-800), bun (1-200), urine (0-8000 mL/day), adlp (0-7), adls (0-7), adlsc (0-7). No other fields are allowed. Returns risk_180d (probability), the top SHAP drivers, missing_fields and a disclaimer.",
+        "method": "POST",
+        "url": "http://localhost:8000/predict",
+        "sendBody": true,
+        "specifyBody": "model"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        260
+      ],
+      "id": "a1000000-0000-4000-8000-000000000015",
+      "name": "predict_risk"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get information about the model: target, input features, test metrics (ROC-AUC, Brier score), the 1995 SUPPORT benchmark, data source and the disclaimer. Takes no parameters.",
+        "method": "GET",
+        "url": "http://localhost:8000/model-info"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        260
+      ],
+      "id": "a1000000-0000-4000-8000-000000000016",
+      "name": "get_model_info"
+    },
+    {
+      "parameters": {
+        "content": "## SUPPORT2 mortality-risk assistant (local model, no API key)\n1. Start the API: `uvicorn app.api:app --port 8000`.\n2. Start Ollama (`ollama serve`) and pull the model once: `ollama pull qwen2.5:7b`.\n3. Open the chat and describe a patient.\n\nThe model runs on this computer, so no patient text leaves it. A 7B model is less reliable than a large model: always check the fields it echoes back.\nIf n8n runs in Docker, use `http://host.docker.internal:8000/...` and `:11434` for Ollama.\nAdvisory only. Not clinically validated.",
+        "height": 300,
+        "width": 460
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -360
+      ],
+      "id": "a1000000-0000-4000-8000-000000000017",
+      "name": "Setup notes"
+    }
+  ],
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "SUPPORT2 Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "SUPPORT2 Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "predict_risk": {
+      "ai_tool": [
+        [
+          {
+            "node": "SUPPORT2 Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_model_info": {
+      "ai_tool": [
+        [
+          {
+            "node": "SUPPORT2 Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SUPPORT2 Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "id": "5MwJyj03acVFtQRk"
+}

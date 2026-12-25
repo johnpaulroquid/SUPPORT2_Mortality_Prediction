@@ -1,5 +1,11 @@
 # n8n agent for the SUPPORT2 API (optional Step 9, GenAI)
 
+Two versions of the same workflow are provided:
+
+* `support2_agent_ollama.workflow.json`: runs a **local model through Ollama** (`qwen2.5:7b`), no account and no API key; patient text never leaves the computer. Tested (see below).
+* `support2_agent.workflow.json`: uses **Anthropic Claude** (`claude-sonnet-5-5`); needs your own Anthropic API key. Imports cleanly but was not run end to end.
+
+
 `support2_agent.workflow.json` is an importable n8n workflow: **Chat Trigger -> AI Agent (Anthropic Claude) with conversation memory and two HTTP tools** that call the local FastAPI service.
 
 | Node | Role |
@@ -25,5 +31,26 @@
 
 If n8n runs in Docker, change the tool URLs to `http://host.docker.internal:8000/...`. Do not expose the API publicly.
 
+## Local model (Ollama) version
+
+```bash
+brew install ollama && ollama serve &      # or the Ollama app
+ollama pull qwen2.5:7b                     # 4.7 GB, tool-calling model
+```
+
+Import `support2_agent_ollama.workflow.json`, and make sure the **Ollama Chat Model** node uses an Ollama credential with base URL `http://localhost:11434` (no key). If n8n runs in Docker, use `http://host.docker.internal:11434` and `:8000`.
+
+### What was tested
+`check_local_agent.py` replays the workflow's system prompt and tool description against the real model and the real API (the n8n chat window itself needs a browser session). Results with `qwen2.5:7b`, temperature 0:
+
+| Case | Result |
+|---|---|
+| Complete high-risk patient (all 11 required fields) | Correct extraction and call; reports 88.38%, matching the API directly; lists drivers and the notice |
+| Complete COPD patient with creatinine 4.0 | Correct; 20.4%; creatinine shown as raising the estimate; lists the values sent |
+| Complete colon-cancer patient | Called correctly, but mapped "colon cancer (not metastatic)" to `ca: no`; arguably should be `yes` |
+| Incomplete ("65 year old man with sepsis, no cancer") | **Weak:** the model filled the unstated fields with 0; the API's range check rejected them (HTTP 422) and the agent reported the rejection and the values sent |
+
+**Take-away.** A 7B local model is good enough to demonstrate the flow on complete descriptions, but it is unreliable on incomplete or ambiguous ones, and it changes behaviour with small prompt edits. The API validation and the "values sent to the model" list are the safety net. For anything beyond a demonstration use a stronger model (the Anthropic version, or a larger Ollama model such as `qwen2.5:14b`), or replace the free-form agent with a fixed extract, check-all-fields, then call pipeline.
+
 ## Status and limits
-The workflow imports into n8n 2.50.20 without errors. It has **not** been run end to end with a live model, because that needs your API key. Free-text extraction can misread a note (units, wrong field), which is why the agent confirms the fields first. Research demonstration only: not clinically validated, advisory only.
+Both workflows import into n8n 2.50.20 without errors. The Anthropic version has **not** been run with a live model (it needs your API key). Free-text extraction can misread a note (units, wrong field), which is why the agent lists the values it sent. Research demonstration only: not clinically validated, advisory only.
