@@ -7,7 +7,7 @@ The demo app scores a patient with the saved LightGBM pipeline and explains the 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # optional
 pip install -r requirements.txt
-python -m src.train                                    # only needed if models/ is missing
+python -m src.train --params-json models/best_params.json   # only needed if models/ is missing
 streamlit run app/app.py                               # opens http://localhost:8501
 ```
 

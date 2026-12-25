@@ -7,7 +7,7 @@ Pillar 5 capstone (PG Diploma in AI and ML). A decision-support research prototy
 ## Quick start
 ```bash
 pip install -r requirements.txt
-python -m src.train                  # tune and save the models (about 2 minutes)
+python -m src.train --params-json models/best_params.json   # refit and save the models (under a minute)
 jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # regenerate notebook outputs
 streamlit run app/app.py             # demo app
 ```

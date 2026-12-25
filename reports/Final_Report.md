@@ -60,7 +60,7 @@ The three tree-based models are statistically indistinguishable from one another
 
 # 7. Deployment and reproducibility (Step 7)
 
-A Streamlit demo (`app/app.py`) scores a patient, shows the SHAP drivers, and carries a prominent advisory-only warning. All code, notebooks, saved models and configuration are in the repository; `python -m src.train` reproduces the tuned models (about two minutes) and the notebooks regenerate every figure.
+A Streamlit demo (`app/app.py`) scores a patient, shows the SHAP drivers, and carries a prominent advisory-only warning. All code, notebooks, saved models and configuration are in the repository; `python -m src.train --params-json models/best_params.json` refits the saved models with the stored settings (under a minute) and the notebooks regenerate every figure.
 
 # 8. Limitations and next steps
 

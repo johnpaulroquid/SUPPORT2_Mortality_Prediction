@@ -10,4 +10,4 @@ Source code for the SUPPORT2 180-day mortality project.
 | `models.py` | The six models and their tuning grids |
 | `evaluate.py` | Metrics, bootstrap confidence intervals, calibration, top-20% precision and recall |
 | `dictionary.py` | Builds the data dictionary |
-| `train.py` | Tunes and saves every model: `python -m src.train` (about 2 minutes) |
+| `train.py` | Saves every model. `python -m src.train --params-json models/best_params.json` refits with the stored settings (under a minute); without the option it runs the random search (about 2 minutes) |

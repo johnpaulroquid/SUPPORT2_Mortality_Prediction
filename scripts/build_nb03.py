@@ -9,7 +9,7 @@ cells = [md("""
 
 Six models are compared, each trained inside the same preprocessing pipeline (`src/features.py`), tuned with `RandomizedSearchCV` (30 random configurations, 5-fold stratified cross-validation, ROC-AUC as the selection metric) on the **training set only**. The held-out **test set** (20%) is scored once, here.
 
-Models: a majority-class baseline, logistic regression, random forest, XGBoost, LightGBM and a small neural network (MLP). All results come from `python -m src.train`, which saved the models, `models/metrics.csv`, `models/test_predictions.csv` and `models/model_config.json`.
+Models: a majority-class baseline, logistic regression, random forest, XGBoost, LightGBM and a small neural network (MLP). All results come from `python -m src.train --params-json models/best_params.json`, which saved the models, `models/metrics.csv`, `models/test_predictions.csv` and `models/model_config.json`.
 """),
 code(SETUP + '''
 import json, joblib
