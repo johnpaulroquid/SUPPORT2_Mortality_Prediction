@@ -4,6 +4,7 @@
 An AI coding assistant, **Claude Code (Anthropic)**, was used to assist with this project. It was used to **improve the model**, for the **deployment of the model (Step 8)** and the **GenAI agent (Step 9)**, and to produce the **demo video and its voice-over**:
 
 * **Step 8, deployment:** writing and testing the FastAPI service (`app/api.py`, `src/serving.py`, `tests/`), the Streamlit demo, the Dockerfile and the MLflow logging.
+* **GitHub:** the AI coding tool committed and pushed the project files to this GitHub repository (the commits are made under the author's own account; the author decides what is published).
 * **Step 9, GenAI agent:** building and testing the n8n agent workflow and its local Ollama model setup (`docs/n8n/`).
 * **Demo video:** the AI coding tool wrote the demo guide (`docs/DEMO_GUIDE.md`) and the narration script (`docs/DEMO_SCRIPT.md`), and automated the screen capture of the three demos (Streamlit, FastAPI, n8n) with a scripted browser that records page content only. **The narration is an AI-generated voice** (the text-to-speech voice built into macOS, run locally), not the author's own voice.
 * **Improving the model:** drafting and debugging the pipeline in `src/`, designing the cross-validated random-search tuning, the leakage experiments, the calibration, SHAP/LIME/PDP and fairness analyses, and the checks that the saved models reproduce the reported metrics.
