@@ -95,7 +95,7 @@ Day-3 prediction point; 17 leakage columns excluded; race, income and education 
 | docs/pillar5_checklist.md | Assignment checklist |
 
 ## Use of AI tools (declaration)
-An AI coding assistant (**Claude Code**, by Anthropic) was used to help improve the model and to build the deployment (FastAPI service and the n8n agent). The optional Step 9 agent runs a **local Ollama model** (`qwen2.5:7b`) so that no case text leaves the computer and no API key is needed. The author directed and reviewed all work and is responsible for it. Full statement, guardrails and test results: [`docs/GENAI_USE.md`](docs/GENAI_USE.md).
+An AI coding assistant (**Claude Code**, by Anthropic) was used to help improve the model, to build **Step 8 (FastAPI service, Streamlit demo, tests) and Step 9 (n8n agent)**, and to produce the **demo video, which uses an AI-generated voice**. The author evaluated the narration script before the deployment was finalised and the video was produced. The optional Step 9 agent runs a **local Ollama model** (`qwen2.5:7b`) so that no case text leaves the computer and no API key is needed. The author directed and reviewed all work and is responsible for it. Full statement, guardrails and test results: [`docs/GENAI_USE.md`](docs/GENAI_USE.md).
 
 ## Credit (required)
 Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics.

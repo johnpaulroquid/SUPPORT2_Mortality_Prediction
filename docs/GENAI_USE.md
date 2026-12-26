@@ -1,13 +1,15 @@
 # Generative AI use statement (Step 9)
 
 ## 1. AI coding tools used for development
-An AI coding assistant, **Claude Code (Anthropic)**, was used to assist with this project. It helped with:
+An AI coding assistant, **Claude Code (Anthropic)**, was used to assist with this project. It was used in particular for **Step 8 (deployment) and Step 9 (GenAI agent)**, and to produce the **demo video and its voice-over**:
 
-* **Improving the model:** drafting and debugging the pipeline in `src/`, designing the cross-validated random-search tuning, the leakage experiments, the calibration, SHAP/LIME/PDP and fairness analyses, and the checks that the saved models reproduce the reported metrics.
-* **Deployment:** writing and testing the FastAPI service (`app/api.py`, `src/serving.py`, `tests/`), the Streamlit demo, the Dockerfile, the MLflow logging and the n8n agent workflows (`docs/n8n/`).
+* **Step 8, deployment:** writing and testing the FastAPI service (`app/api.py`, `src/serving.py`, `tests/`), the Streamlit demo, the Dockerfile and the MLflow logging.
+* **Step 9, GenAI agent:** building and testing the n8n agent workflow and its local Ollama model setup (`docs/n8n/`).
+* **Demo video:** the AI coding tool wrote the demo guide (`docs/DEMO_GUIDE.md`) and the narration script (`docs/DEMO_SCRIPT.md`), and automated the screen capture of the three demos (Streamlit, FastAPI, n8n) with a scripted browser that records page content only. **The narration is an AI-generated voice** (the text-to-speech voice built into macOS, run locally), not the author's own voice.
+* **Earlier steps:** drafting and debugging the pipeline in `src/`, designing the cross-validated random-search tuning, the leakage experiments, the calibration, SHAP/LIME/PDP and fairness analyses, and the checks that the saved models reproduce the reported metrics.
 * **Documentation:** drafting the report, the two decks and the repository documents, and checking references.
 
-The author chose the dataset and the problem, directed every step, reviewed the results, and is responsible for the code, the numbers and the conclusions. The AI tool was an assistant, not an author of record.
+**Human review.** The author chose the dataset and the problem, directed every step, and reviewed the results. **The narration script was evaluated by the author before the deployment was finalised and before the demo video was produced.** The author is responsible for the code, the numbers, the video content and the conclusions. The AI tool was an assistant, not an author of record.
 
 ## 2. GenAI inside the deployed product (optional Step 9)
 A clinician-facing chat agent was built in **n8n** (`docs/n8n/`). It is a thin language layer over the validated API; the prediction itself always comes from the LightGBM model.
@@ -29,7 +31,7 @@ A clinician-facing chat agent was built in **n8n** (`docs/n8n/`). It is a thin l
 ### Guardrails built into the agent
 * Risk figures come only from the API response; the agent must not compute or adjust risk.
 * It extracts only values the user stated and asks for the missing required fields; optional fields are never demanded.
-* The API validates every field against clinical ranges (HTTP 422), so a wrong or invented value is rejected, and the agent lists the **exact values sent** so the user can check them.
+* The API validates every field against clinical ranges (HTTP 422), so an impossible value is rejected; the agent is instructed to list the **exact values sent**, although in testing it did not always do so.
 * Every estimate carries the notice "Research demonstration only. Not clinically validated (data from 1989-1994). Advisory only: never use this to make or limit treatment decisions."
 * It refuses to recommend limiting treatment, to state a prognosis as fact, or to use race, income or education (the API does not accept them).
 
@@ -37,7 +39,7 @@ A clinician-facing chat agent was built in **n8n** (`docs/n8n/`). It is a thin l
 `docs/n8n/check_local_agent.py` and a call to the running n8n chat endpoint were used to test the local agent:
 
 * Complete case descriptions: the fields were extracted correctly and the risk matched the API (high-risk example 88.4%).
-* Incomplete descriptions: the 7B model sometimes filled blanks with 0; the API's range check rejected these and the agent reported it. Changing the prompt fixed one failure and caused another, so the prompt was frozen at the best version.
+* Incomplete descriptions: the 7B model fills missing required fields with its own assumed values. Sometimes the API's range check rejects them and the agent reports it; in the demo-video test it instead returned an estimate (about 32%) without showing the assumed values. The API catches impossible values, not plausible guesses. Changing the prompt fixed one failure and caused another, so the prompt was frozen at the best version.
 * One ambiguous phrase ("colon cancer, not metastatic") was mapped to `ca: no`, which is arguable.
 
 So the agent is adequate for a demonstration on complete descriptions. For anything beyond that it would need a stronger model, or a fixed extract, check-all-fields, then call pipeline instead of a free-form agent, plus clinical review.
