@@ -1,13 +1,13 @@
 # Generative AI use statement (Step 9)
 
 ## 1. AI coding tools used for development
-AI coding assistants, **Claude (Anthropic, used through Claude Code) and Antigravity**, were used to assist with this project. They helped with:
+An AI coding assistant, **Claude Code (Anthropic)**, was used to assist with this project. It helped with:
 
 * **Improving the model:** drafting and debugging the pipeline in `src/`, designing the cross-validated random-search tuning, the leakage experiments, the calibration, SHAP/LIME/PDP and fairness analyses, and the checks that the saved models reproduce the reported metrics.
 * **Deployment:** writing and testing the FastAPI service (`app/api.py`, `src/serving.py`, `tests/`), the Streamlit demo, the Dockerfile, the MLflow logging and the n8n agent workflows (`docs/n8n/`).
 * **Documentation:** drafting the report, the two decks and the repository documents, and checking references.
 
-The author chose the dataset and the problem, directed every step, reviewed the results, and is responsible for the code, the numbers and the conclusions. The AI tools were assistants, not authors of record.
+The author chose the dataset and the problem, directed every step, reviewed the results, and is responsible for the code, the numbers and the conclusions. The AI tool was an assistant, not an author of record.
 
 ## 2. GenAI inside the deployed product (optional Step 9)
 A clinician-facing chat agent was built in **n8n** (`docs/n8n/`). It is a thin language layer over the validated API; the prediction itself always comes from the LightGBM model.
