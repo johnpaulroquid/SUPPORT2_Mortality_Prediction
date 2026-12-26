@@ -60,7 +60,7 @@ Terminal alternative: the `curl` example in `docs/DEPLOYMENT.md`.
    Expected: about 88%, the values it sent, the drivers, and the advisory notice.
 3. Second message (memory): *"What if her mean blood pressure was 95 and coma score 0?"* The agent re-calls the API; risk falls.
 4. Another complete patient (E): *"72 year old woman with CHF, no cancer, 2 comorbidities, coma score 0, hospital day 2, mean BP 85, heart rate 95, respiratory rate 22, temperature 36.9."* Expected about 23%.
-5. Show the guardrail honestly: *"65 year old man with sepsis, no cancer."* The 7B model may fill gaps wrongly; the API rejects it (422) and the agent reports the rejection and the values sent. Say: "This is why the validation layer exists and why a larger model or a fixed pipeline is the next step."
+5. Show the guardrail honestly: *"65 year old man with sepsis, no cancer."* The 7B model may fill the gaps with its own assumed values. In the latest test it returned about 32% without showing them; sometimes the API rejects them (422) instead. Say: "The API catches impossible values, not plausible guesses; a larger model or a fixed pipeline that refuses to score is the next step."
 
 ## If something fails
 * n8n chat stuck: Ollama not running (`ollama serve`) or first-call warm-up; wait, or retry.
