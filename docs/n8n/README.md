@@ -17,6 +17,10 @@ Two versions of the same workflow are provided:
 | get_model_info (HTTP tool) | `GET http://localhost:8000/model-info` for questions about the model |
 | Conversation Memory | Remembers the last 12 messages of the chat |
 
+![n8n workflow design](../demo/n8n_workflow_design.png)
+
+![The chat answering the test patient](../demo/n8n_chat_demo.png)
+
 ## Guardrails
 * The model's number is the only source of risk figures; the agent must not compute or adjust risk.
 * It extracts only what the user stated, asks for missing required fields, and echoes the fields back before calling the tool.

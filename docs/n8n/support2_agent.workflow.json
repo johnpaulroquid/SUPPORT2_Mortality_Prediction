@@ -7,12 +7,11 @@
         "options": {
           "title": "SUPPORT2 risk assistant (research demo)",
           "subtitle": "Advisory only. Not clinically validated.",
-          "inputPlaceholder": "Describe the patient (age, sex, disease group, cancer status, vitals, coma score ...)",
-          "showWelcomeScreen": false,
-          "initialMessages": "Research demonstration of a 180-day mortality model (SUPPORT2, 1989-1994). Not clinically validated; advisory only. Describe a patient using day-3 information and I will extract the fields, confirm them with you, and call the model."
+          "inputPlaceholder": "Describe the patient (age, sex, disease group, cancer status, vitals, coma score ...)"
         },
         "public": true,
-        "authentication": "none"
+        "authentication": "none",
+        "initialMessages": "Research demonstration of a 180-day mortality model (SUPPORT2, 1989-1994). Not clinically validated; advisory only.\nDescribe a patient using day-3 information. I will extract the fields, show you the values I send to the model, and explain the result."
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.1,
