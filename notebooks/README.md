@@ -11,4 +11,6 @@ Jupyter notebooks covering problem framing, data exploration, preprocessing, mod
 | `04_explainability_fairness.ipynb` | Step 5 (SHAP, LIME, PDP, fairness audit) |
 | `SUPPORT2_Steps1-4_Study_Guide.ipynb` | Plain-language walkthrough |
 
+Steps 8 and 9 (FastAPI deployment and the n8n/Ollama agent) run on a local machine, so the notebooks end with a short Steps 8 and 9 section that points to the code in `app/`, `docs/n8n/` and `docs/GENAI_USE.md`.
+
 A Google Colab notebook that downloads the data itself is in `../colab/`, as a clean notebook and an executed copy (`SUPPORT2_Capstone_Colab_executed.ipynb`) with saved outputs.

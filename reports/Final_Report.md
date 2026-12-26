@@ -9,7 +9,7 @@ date: "December 2026"
 
 This project builds and evaluates a model that estimates the probability that a seriously ill adult dies within 180 days, using only information available by study day 3 of the hospital stay. The intended use is decision support: helping palliative-care and goals-of-care teams decide whom to see first. The data come from the SUPPORT study (SUPPORT Principal Investigators, 1995), and the prediction target follows the original SUPPORT prognostic model (Knaus et al., 1995).
 
-The best model, a tuned LightGBM classifier (Ke et al., 2017), reaches a held-out ROC-AUC of 0.785 (95% CI 0.765 to 0.806) and a Brier score of 0.188 (Brier, 1950). At the default 0.5 threshold it finds 566 of the 853 patients who died within 180 days (recall 0.664) and raises 233 false alerts among 968 survivors; 71% of flagged patients die (precision 0.708). This matches, but does not beat, the original 1995 SUPPORT model (AUC 0.790 on the same patients; the difference is not statistically significant). Predictions are well calibrated across sex, race groups and age bands, with one mild over-prediction for the highest-income group. The data are historical (1989 to 1994), so the results demonstrate a method and are not evidence of clinical readiness.
+The best model, a tuned LightGBM classifier (Ke et al., 2017), reaches a held-out ROC-AUC of 0.785 (95% CI 0.765 to 0.806) and a Brier score of 0.188 (Brier, 1950). At the default 0.5 threshold it finds 566 of the 853 patients who died within 180 days (recall 0.664) and raises 233 false alerts among 968 survivors; 71% of flagged patients die (precision 0.708). This matches, but does not beat, the original 1995 SUPPORT model (AUC 0.790 on the same patients; the difference is not statistically significant). Predictions are well calibrated across sex, race groups and age bands, with one mild over-prediction for the highest-income group. The model is served through a validated local FastAPI service (Step 8) and, as an optional extra, through a chat agent built in n8n that uses a local Ollama language model so that no case text leaves the computer (Step 9). The data are historical (1989 to 1994), so the results demonstrate a method and are not evidence of clinical readiness.
 
 # 2. Problem framing (Step 1)
 
@@ -219,7 +219,9 @@ The probabilities are well calibrated for all groups, which is the property that
 
 **Reproducibility.** All code, notebooks, saved models and configuration are in the repository. `python -m src.train --params-json models/best_params.json` refits the saved models with the stored settings (under a minute), and the notebooks regenerate every figure. The Colab notebook runs end to end with `SEED = 42` and `N_ITER = 30` (about 25 minutes on the free CPU tier) using scikit-learn 1.7.2, LightGBM 4.6, XGBoost 3.3, SHAP 0.54 and Python 3.13; other library versions can move results in the third decimal.
 
-**Local API.** A FastAPI service (`app/api.py`, run with `uvicorn app.api:app --port 8000`) serves the saved LightGBM pipeline through three endpoints: `GET /health`, `GET /model-info` (model, input features, test metrics, benchmark and disclaimer) and `POST /predict`. `/predict` takes the day-3 fields and returns the estimated 180-day risk, the eight largest SHAP drivers with their direction, the list of fields that were not supplied, and an advisory-only notice. Requests are validated against clinical ranges, so out-of-range values, unknown categories and unknown fields are rejected with HTTP 422 before they reach the model. Race, income and education are not accepted, because they are not predictors. A Streamlit demo (`app/app.py`) offers the same scoring through sliders and a SHAP chart for people who prefer a page to an API.
+**Local API.** A FastAPI service (Ramírez, 2018; `app/api.py`, run with `uvicorn app.api:app --port 8000`) serves the saved LightGBM pipeline through three endpoints: `GET /health`, `GET /model-info` (model, input features, test metrics, benchmark and disclaimer) and `POST /predict`. `/predict` takes the day-3 fields and returns the estimated 180-day risk, the eight largest SHAP drivers with their direction, the list of fields that were not supplied, and an advisory-only notice. Requests are validated against clinical ranges, so out-of-range values, unknown categories and unknown fields are rejected with HTTP 422 before they reach the model. Race, income and education are not accepted, because they are not predictors. A Streamlit demo (`app/app.py`) offers the same scoring through sliders and a SHAP chart for people who prefer a page to an API.
+
+![Figure 6. The interactive page FastAPI generates for the service (`/docs`): three endpoints and their schemas.](../docs/demo/api_docs.png){width=75%}
 
 **Testing and quality.** Fourteen automated tests (pytest) check the endpoints, the advisory notice, input validation, that the risk estimate rises sensibly from the lower-risk to the higher-risk example, and that the saved model reproduces the reported held-out ROC-AUC (0.785) with no leakage or sensitive column among the 26 inputs. The code passes the ruff linter. A GitHub Actions workflow that runs both checks on every push is provided in `docs/ci_workflow.yml`.
 
@@ -227,9 +229,32 @@ The probabilities are well calibrated for all groups, which is the property that
 
 **Versioning, rollback and monitoring.** Code and model files are versioned together in Git; a release is a tagged commit that passes the tests, and rollback means redeploying the previous tag (the saved model is a complete pipeline, so nothing else changes). `docs/DEPLOYMENT.md` sets out a monitoring plan: calibration overall and by sex, race group, age band and income (monthly, alert above a 0.05 gap); ROC-AUC on recent cases (quarterly, alert below 0.75); flag rate by group (weekly); input drift, especially the missing rate of the daily-living score, which is both a top driver and a data-collection signal; API errors and latency; and clinical use such as overrides and time to a goals-of-care conversation. Every request would be written to an access-controlled audit log with the model version.
 
-The service is a research demonstration for a model that has not been clinically validated. Real use would need the steps in section 8 and clinical, privacy and governance sign-off.
+The service is a research demonstration for a model that has not been clinically validated. Real use would need the steps in section 9 and clinical, privacy and governance sign-off.
 
-# 8. Limitations and next steps
+# 8. GenAI agent and use of AI tools (Step 9)
+
+**What was built.** An n8n workflow (n8n GmbH, n.d.) puts a chat interface in front of the API. A user describes a case in plain language; an AI agent extracts the day-3 fields, asks for any required field that is missing, calls the `/predict` endpoint through an HTTP tool, and explains the result: the estimated 180-day risk, how it compares with the study average of 46.8%, the main drivers and the advisory notice. A second tool calls `/model-info` so that the agent can answer questions about the model. The language model only reads and writes text; every number comes from the validated LightGBM service, so the agent adds a convenient interface and no extra predictive claim.
+
+**Why a local Ollama model.** The agent uses `qwen2.5:7b` (Qwen Team, 2024) run on the author's own computer through Ollama (Ollama, n.d.), with a 4.7 GB download and 16 GB of memory. This was chosen for four reasons. (1) *Privacy:* free-text case descriptions can look like patient information, and a local model means that nothing is sent to an outside service. (2) *No account, key or cost:* anyone can reproduce the demonstration, and no API key has to be created, stored or accidentally published. (3) *The task is small:* the model extracts fields and phrases an explanation but does not predict, so a small open model that supports tool calling is enough. (4) *Repeatability:* an open-weight model at temperature 0 behaves the same from run to run, unlike a hosted model that can change without notice. The cost of this choice is capability, as the testing below shows. A second workflow, identical except that it uses Anthropic's Claude, is provided for readers who have an API key; it imports without error but was not run end to end because it needs the author's own key.
+
+**Guardrails.** The agent's instructions require that it (a) take numbers only from the API response and never compute or adjust risk, (b) extract only values the user stated and ask for missing required fields without demanding optional ones, (c) list the exact values it sent so that the user can check them, (d) attach the advisory notice to every estimate, and (e) refuse to recommend limiting treatment, to present a prognosis as fact, or to use race, income or education. Independently of the language model, the API rejects out-of-range or unknown values with HTTP 422, so a wrongly extracted value cannot silently reach the model.
+
+**Testing.** The agent was tested with its real instructions against the real model and API (and the high-risk case also through n8n's chat endpoint).
+
+| Case | Result |
+|---|---|
+| Complete high-risk patient (all 11 required fields) | Fields extracted correctly; risk 88.4%, identical to calling the API directly; drivers and notice shown |
+| Complete COPD patient with creatinine 4.0 | Correct; risk 20.4%; creatinine reported as raising the estimate; values sent listed |
+| Complete colon-cancer patient | Called correctly, but "colon cancer (not metastatic)" was mapped to `ca: no`, which is arguable |
+| Incomplete description ("65 year old man with sepsis, no cancer") | Weak: the 7B model filled unstated fields with 0; the API rejected them (HTTP 422) and the agent reported the rejection and the values sent |
+
+Four versions of the instructions were tried. Each change that fixed one failure caused another, which shows that a small model is sensitive to wording, so the best version was frozen and its limits documented rather than tuned further. Two integration faults were found and fixed in n8n 2.50: the name `localhost` resolved to an IPv6 address on which Ollama does not listen (fixed by using `127.0.0.1`), and the HTTP tool nodes did not run under the newest agent node version (fixed by using agent version 2.2).
+
+**Assessment.** The agent is adequate to demonstrate the idea on complete case descriptions. It is not reliable on incomplete or ambiguous text, and the chat page has no login, so it must stay on the local machine. A stronger model (the Claude workflow, or a larger Ollama model) or a fixed pipeline of extract, check that all required fields are present, then call the API would be the next step, together with clinical review of the wording.
+
+**Use of AI tools in this project.** AI coding assistants, Claude (Anthropic) and Antigravity, were used to help improve the model and to build the deployment. For the model, they assisted with drafting and debugging the pipeline, designing the cross-validated tuning, the leakage experiments and the calibration, explainability and fairness analyses. For deployment, they assisted with the FastAPI service, its tests, the Streamlit demo, the Docker and MLflow files and the n8n workflows, and with drafting the report and decks. The author chose the dataset and problem, directed each step, reviewed the outputs and is responsible for the results. Output from the assistants was checked rather than trusted: reported metrics were compared with the saved files, 14 automated tests verify the service and reproduce the held-out ROC-AUC, leakage and fairness claims were tested by experiment, and references were checked against publishers' records. No patient-level or personal data was sent to any outside service, and the local model runs offline. The full statement is in `docs/GENAI_USE.md` in the repository.
+
+# 9. Limitations and next steps
 
 The data are from 1989 to 1994 at five US teaching hospitals; practice and patients have changed. Race and income are coarse categories. The model matches a 30-year-old benchmark and has not been clinically validated or prospectively tested. Before any use it would need revalidation and recalibration on recent local data, a replacement or review of the missing-data signal, a threshold set on validation data from review capacity and costs, monitoring of calibration by group, and a clinician-supervised silent pilot. The model must never be used to limit treatment. These results demonstrate a method, not clinical readiness.
 
@@ -266,11 +291,19 @@ Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Kat
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems, 30*, 4765-4774.
 
+n8n GmbH. (n.d.). *n8n: Workflow automation* [Computer software]. https://n8n.io
+
 Naeini, M. P., Cooper, G. F., & Hauskrecht, M. (2015). Obtaining well calibrated probabilities using Bayesian binning. In *Proceedings of the Twenty-Ninth AAAI Conference on Artificial Intelligence* (pp. 2901-2907). AAAI Press. https://doi.org/10.1609/aaai.v29i1.9602
 
 Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. *Science, 366*(6464), 447-453. https://doi.org/10.1126/science.aax2342
 
+Ollama. (n.d.). *Ollama* [Computer software]. https://ollama.com
+
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825-2830.
+
+Qwen Team. (2024). *Qwen2.5 technical report*. arXiv. https://arxiv.org/abs/2412.15115
+
+Ramírez, S. (2018). *FastAPI* [Computer software]. https://fastapi.tiangolo.com
 
 Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any classifier. In *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 1135-1144). ACM. https://doi.org/10.1145/2939672.2939778
 

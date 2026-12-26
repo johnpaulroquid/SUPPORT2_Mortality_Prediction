@@ -60,6 +60,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb   # regen
 streamlit run app/app.py             # demo app
 uvicorn app.api:app --port 8000       # API (docs at /docs); needs requirements-api.txt
 pytest                                # tests
+# optional agent (Step 9): ollama pull qwen2.5:7b, then import docs/n8n/support2_agent_ollama.workflow.json into n8n
 ```
 
 ## Where things are
@@ -70,7 +71,7 @@ pytest                                # tests
 | 4 Models | `notebooks/03_modeling.ipynb`, `src/models.py`, `src/train.py`, `models/` |
 | 5 Explainability, risks, fairness | `notebooks/04_explainability_fairness.ipynb` |
 | 6 Presentations | two decks (Technical and Business), submitted separately and not stored in this repo |
-| 7 Report, deployment, GenAI | `reports/Final_Report.md/.docx`, `app/app.py` (Streamlit), `app/api.py` (FastAPI), `src/serving.py`, `tests/`, `Dockerfile`, `docs/ci_workflow.yml`, `src/tracking.py` (MLflow), `docs/DEPLOYMENT.md`, `docs/GENAI_USE.md`, screenshots in `docs/demo/` |
+| 7-9 Report, deployment (FastAPI), GenAI agent (n8n + local Ollama model) | `reports/Final_Report.md/.docx`, `app/app.py` (Streamlit), `app/api.py` (FastAPI), `src/serving.py`, `tests/`, `Dockerfile`, `docs/ci_workflow.yml`, `src/tracking.py` (MLflow), `docs/DEPLOYMENT.md`, `docs/n8n/` (agent workflows, Anthropic and local Ollama), `docs/GENAI_USE.md` (AI declaration), screenshots in `docs/demo/` |
 | Everything for Steps 1-5 in one notebook | `notebooks/SUPPORT2_Capstone_Steps1-5_Complete.ipynb` |
 | Plain-language guide | `notebooks/SUPPORT2_Steps1-4_Study_Guide.ipynb` |
 | Google Colab notebook (downloads the data itself, APA references) | `colab/SUPPORT2_Capstone_Colab.ipynb` (clean) and `colab/SUPPORT2_Capstone_Colab_executed.ipynb` (executed on Colab with outputs, `SEED = 42`, `N_ITER = 30`, 0 errors) |
@@ -92,6 +93,9 @@ Day-3 prediction point; 17 leakage columns excluded; race, income and education 
 | docs/Csupport.html | Sample dictionary |
 | docs/hbiostat_data_page.html, uci_page.html, uci_metadata.json | Source pages and metadata, including usage terms |
 | docs/pillar5_checklist.md | Assignment checklist |
+
+## Use of AI tools (declaration)
+AI coding assistants (**Claude and Antigravity**) were used to help improve the model and to build the deployment (FastAPI service and the n8n agent). The optional Step 9 agent runs a **local Ollama model** (`qwen2.5:7b`) so that no case text leaves the computer and no API key is needed. The author directed and reviewed all work and is responsible for it. Full statement, guardrails and test results: [`docs/GENAI_USE.md`](docs/GENAI_USE.md).
 
 ## Credit (required)
 Data obtained from http://hbiostat.org/data courtesy of the Vanderbilt University Department of Biostatistics.
