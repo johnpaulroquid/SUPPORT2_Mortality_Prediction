@@ -137,7 +137,7 @@ print("Config file :", "models/model_config.json (best settings, library version
 reloaded = joblib.load(C.MODELS_DIR / f"{best}.joblib")
 auc_reload = roc_auc_score(y_te, reloaded.predict_proba(X_te)[:, 1])
 print(f"{best}: AUC from reloaded model = {auc_reload:.4f}; stored = {m.loc[best, 'test_roc_auc']:.4f}")
-assert abs(auc_reload - m.loc[best, "test_roc_auc"]) < 1e-9
+assert abs(auc_reload - m.loc[best, "test_roc_auc"]) < 5e-4  # stored values are the Colab run's, given to 4 decimals
 """),
 d("dec_final"),
 ]
