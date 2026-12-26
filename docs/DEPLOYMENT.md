@@ -36,10 +36,9 @@ Files: `app/api.py` (endpoints and validation), `src/serving.py` (loading, scori
 
 ## 1b. Agent front end (n8n + local Ollama model, optional Step 9)
 
-`docs/n8n/` contains two n8n workflows in which an AI agent turns a free-text case description into a `/predict` call, shows the values it sent, and explains the result with the advisory notice:
+`docs/n8n/` contains an n8n workflow in which an AI agent turns a free-text case description into a `/predict` call, shows the values it sent, and explains the result with the advisory notice:
 
 * `support2_agent_ollama.workflow.json`: a **local model through Ollama** (`qwen2.5:7b`), chosen so that no case text leaves the computer and no API key or account is needed. Tested end to end through n8n's chat endpoint.
-* `support2_agent.workflow.json`: the same agent with Anthropic Claude; needs the user's own API key, not run end to end.
 
 Run order: `uvicorn app.api:app --port 8000`, `ollama serve` (model pulled once with `ollama pull qwen2.5:7b`), start n8n, import the workflow and open its chat. Use `127.0.0.1` rather than `localhost` (n8n may resolve `localhost` to IPv6, which Ollama does not listen on). Keep the chat on the local machine: it has no login. Details, test results and troubleshooting are in `docs/n8n/README.md`; the AI-use declaration is in `docs/GENAI_USE.md`.
 

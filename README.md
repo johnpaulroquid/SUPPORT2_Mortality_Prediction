@@ -71,7 +71,7 @@ pytest                                # tests
 | 4 Models | `notebooks/03_modeling.ipynb`, `src/models.py`, `src/train.py`, `models/` |
 | 5 Explainability, risks, fairness | `notebooks/04_explainability_fairness.ipynb` |
 | 6 Presentations | two decks (Technical and Business), submitted separately and not stored in this repo |
-| 7-9 Report, deployment (FastAPI), GenAI agent (n8n + local Ollama model) | `reports/Final_Report.md/.docx`, `app/app.py` (Streamlit), `app/api.py` (FastAPI), `src/serving.py`, `tests/`, `Dockerfile`, `docs/ci_workflow.yml`, `src/tracking.py` (MLflow), `docs/DEPLOYMENT.md`, `docs/n8n/` (agent workflows, Anthropic and local Ollama), `docs/GENAI_USE.md` (AI declaration), screenshots in `docs/demo/` |
+| 7-9 Report, deployment (FastAPI), GenAI agent (n8n + local Ollama model) | `reports/Final_Report.md/.docx`, `app/app.py` (Streamlit), `app/api.py` (FastAPI), `src/serving.py`, `tests/`, `Dockerfile`, `docs/ci_workflow.yml`, `src/tracking.py` (MLflow), `docs/DEPLOYMENT.md`, `docs/n8n/` (n8n agent workflow, local Ollama model), `docs/GENAI_USE.md` (AI declaration), screenshots in `docs/demo/` |
 | Everything for Steps 1-5 in one notebook | `notebooks/SUPPORT2_Capstone_Steps1-5_Complete.ipynb` |
 | Plain-language guide | `notebooks/SUPPORT2_Steps1-4_Study_Guide.ipynb` |
 | Google Colab notebook (downloads the data itself, APA references) | `colab/SUPPORT2_Capstone_Colab.ipynb` (clean) and `colab/SUPPORT2_Capstone_Colab_executed.ipynb` (executed on Colab with outputs, `SEED = 42`, `N_ITER = 30`, 0 errors) |

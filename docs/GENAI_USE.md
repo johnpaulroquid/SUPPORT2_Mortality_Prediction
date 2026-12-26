@@ -26,8 +26,6 @@ A clinician-facing chat agent was built in **n8n** (`docs/n8n/`). It is a thin l
 3. **Fit for the task:** the language model only has to extract fields and phrase an explanation. It does not predict. A 7B model (4.7 GB) runs on a 16 GB laptop and supports tool calling, which the agent needs.
 4. **Reproducibility:** a pinned open-weight model gives repeatable behaviour at temperature 0, unlike a hosted model that can change without notice.
 
-A second workflow uses Anthropic Claude (`claude-sonnet-5-5`) for readers who have an API key. It imports cleanly but was **not run end to end**, because that needs the author's own key.
-
 ### Guardrails built into the agent
 * Risk figures come only from the API response; the agent must not compute or adjust risk.
 * It extracts only values the user stated and asks for the missing required fields; optional fields are never demanded.
