@@ -4,13 +4,13 @@ This is the exact text read by the AI voice in `SUPPORT2_Capstone_Demo.mp4` (abo
 
 ## 0. Opening
 
-Hi everyone. This is a quick demo of my SUPPORT2 capstone project. The idea is simple: can we predict whether a seriously ill patient in hospital will die within a hundred and eighty days, using only what we know by day three?
+Hey everyone! This is a quick demo of my SUPPORT2 capstone project. The idea is simple: can we predict whether a seriously ill patient in hospital will die within a hundred and eighty days, using only what we know by day three?
 
 The final model is a LightGBM classifier, and it scores an AUC of point seven eight five on held-out patients. I'll show it three ways. First, a Streamlit page you can click through. Then a FastAPI service that other software can call. And finally a chat agent I built in N eight N. One quick note before we start. This is a research demo. It's not clinically validated, and it should never be used to make treatment decisions. And every patient you'll see today is made up.
 
 ## 1. Streamlit
 
-Okay, here's the Streamlit page. On the left, you enter what's known by day three. Age, sex, disease group, cancer status, how many other conditions the patient has, coma score, blood pressure, heart rate, breathing rate, and temperature.
+Alright, so here's the Streamlit page. On the left, you enter what's known by day three. Age, sex, disease group, cancer status, how many other conditions the patient has, coma score, blood pressure, heart rate, breathing rate, and temperature.
 
 I'll start with a lower risk example. He's forty eight, he has C O P D, his blood pressure is normal, and he isn't in a coma. The model puts his risk at about thirteen percent. That's well below the study average of forty seven percent.
 
@@ -18,7 +18,7 @@ Now let's switch to a much sicker patient. She's seventy eight, with metastatic 
 
 And the chart shows why. These are SHAP values. Bars pointing one way push the risk up, and bars pointing the other way push it down. Here, the coma score, the low blood pressure, and the metastatic cancer are doing most of the work. So it isn't a black box.
 
-Let me change a couple of things live. If I bring her blood pressure up to ninety five, and set the coma score to zero, the risk drops, and the chart updates straight away. That's what a clinician would expect to see.
+Let me tweak a couple of things live. If I bring her blood pressure up to ninety five, and set the coma score to zero, the risk drops, and the chart updates straight away. That's what a clinician would expect to see.
 
 ## 2. FastAPI
 
@@ -48,11 +48,11 @@ Because the agent has memory, I can ask a follow up. What if her blood pressure 
 
 It calls the API again, and the risk falls to about sixty five percent.
 
-Now, an honest limitation. Let me give it an incomplete description. A sixty five year old man with sepsis, and no cancer. That's all.
+Okay, now here's an honest limitation. Let me give it an incomplete description. A sixty five year old man with sepsis, and no cancer. That's all.
 
 It still gave me an answer, about thirty two percent, even though I never mentioned blood pressure, heart rate, breathing rate, or temperature. The small model filled those required fields with its own assumed values, and the reply doesn't show them. That's a real weakness. The API catches impossible values, but not plausible guesses. For real use, I'd want a larger model, or a fixed pipeline that refuses to score when required fields are missing.
 
 ## 4. Close
 
-So, to wrap up. One validated model, and three ways to use it. A Streamlit page for people, a FastAPI service with input checks and tests for software, and a local N eight N agent for plain language. All the code, the instructions, and the A I use declaration are in my GitHub repository. I used Claude Code as a coding assistant, and the declaration explains how. Thanks for watching.
+So, to wrap up. One validated model, and three ways to use it. A Streamlit page for people, a FastAPI service with input checks and tests for software, and a local N eight N agent for plain language. All the code, the instructions, and the A I use declaration are in my GitHub repository. I used Claude Code as a coding assistant, and the declaration explains how. Thanks for watching!
 
