@@ -1,107 +1,58 @@
-# Demo recording script (about 6 to 7 minutes)
+# Demo narration (as spoken in the video)
 
-Read-aloud script for the screen recording. **Bold lines in [brackets]** are actions; plain text is what you say. Pace: about 130 words a minute. Ask your instructor if a time limit applies. Patient values are in `docs/DEMO_GUIDE.md`.
+This is the exact text read by the AI voice in `SUPPORT2_Capstone_Demo.mp4` (about 7 minutes). On screen: the Streamlit page, the FastAPI docs page, then the n8n chat, following `docs/DEMO_GUIDE.md`. The author reviewed this script before the video was produced. Spoken spellings such as "N eight N" and "C O P D" are for the voice.
 
-Setup before recording: API, Streamlit, Ollama and n8n running; one warm-up chat message sent; browser tabs open in this order: Streamlit (8501), API docs (8000/docs), n8n (5678). Close other windows and notifications.
+## 0. Opening
 
----
+Hi everyone. This is a quick demo of my SUPPORT2 capstone project. The idea is simple: can we predict whether a seriously ill patient in hospital will die within a hundred and eighty days, using only what we know by day three?
 
-## 0. Opening (about 30 s)
+The final model is a LightGBM classifier, and it scores an AUC of point seven eight five on held-out patients. I'll show it three ways. First, a Streamlit page you can click through. Then a FastAPI service that other software can call. And finally a chat agent I built in N eight N. One quick note before we start. This is a research demo. It's not clinically validated, and it should never be used to make treatment decisions. And every patient you'll see today is made up.
 
-[Show the Streamlit tab.]
+## 1. Streamlit
 
-Hello, I'm [your name]. This is the demo for my SUPPORT2 capstone. The model predicts whether a seriously ill hospitalised patient will die within 180 days, using only information available by study day 3.
+Okay, here's the Streamlit page. On the left, you enter what's known by day three. Age, sex, disease group, cancer status, how many other conditions the patient has, coma score, blood pressure, heart rate, breathing rate, and temperature.
 
-The final model is a LightGBM classifier with a test AUC of 0.785. Today I'll show it three ways: a point-and-click Streamlit page, a FastAPI service for other software, and an n8n chat agent that works from plain text.
+I'll start with a lower risk example. He's forty eight, he has C O P D, his blood pressure is normal, and he isn't in a coma. The model puts his risk at about thirteen percent. That's well below the study average of forty seven percent.
 
-One important note first: this is a research demonstration. It is not clinically validated and must never be used to make treatment decisions. All patients you will see are invented.
+Now let's switch to a much sicker patient. She's seventy eight, with metastatic cancer and organ failure. Her blood pressure is low, at fifty five. Her coma score is forty four, and her heart is racing. Her risk jumps to about eighty eight percent.
 
-## 1. Streamlit (about 2 min)
+And the chart shows why. These are SHAP values. Bars pointing one way push the risk up, and bars pointing the other way push it down. Here, the coma score, the low blood pressure, and the metastatic cancer are doing most of the work. So it isn't a black box.
 
-[Streamlit tab. Sidebar: Start from an example -> Lower-risk example.]
+Let me change a couple of things live. If I bring her blood pressure up to ninety five, and set the coma score to zero, the risk drops, and the chart updates straight away. That's what a clinician would expect to see.
 
-This is the Streamlit page. On the left, a clinician enters the day-3 information: age, sex, disease group, cancer status, comorbidities, coma score, blood pressure, heart rate, breathing rate and temperature.
+## 2. FastAPI
 
-I've loaded a lower-risk example: a 48-year-old man with COPD, normal blood pressure, and no coma. The estimated 180-day risk is about 13 percent, well below the study average of 47 percent.
+That page is for people. For other software, the same model sits behind a FastAPI service. This is its automatic documentation page.
 
-[Switch to Higher-risk example.]
+First, a health check. It just confirms that the service is up and the model has loaded.
 
-Now a higher-risk patient: a 78-year-old woman with metastatic cancer and organ failure, a low blood pressure of 55, a coma score of 44 and a fast heart rate. The risk jumps to about 88 percent.
+Next, model info. It tells you what the model is: its inputs, the test AUC, the Brier score of point one eight eight, the published SUPPORT benchmark, and a disclaimer.
 
-[Point at the SHAP chart.]
+Now for a prediction. I send the day three details for that same sicker patient, as JSON. And back comes the risk, about point eight eight, the study average, the top eight drivers and which way they push, plus the advisory notice.
 
-The bar chart explains why. These are SHAP values. Red bars push the risk up, blue bars push it down. Here, the coma score, the low blood pressure and the metastatic cancer are the main drivers, so the model is not a black box.
+Lab values are optional. Here I've added creatinine, oxygen levels, and albumin for a heart failure patient, and the estimate shifts. If a value is missing, it's simply treated as missing, exactly like it was in training.
 
-[Drag Mean blood pressure from 55 to 95, then Coma score from 44 to 0.]
+Finally, the guardrail. I'm sending an age of five, and a coma score of a hundred and fifty. Neither makes sense for this model. The API answers with an H T T P four twenty two error and rejects the request before it ever reaches the model. There are fourteen automated tests covering this service.
 
-Let me change two things live. If I raise her blood pressure to 95 and set the coma score to zero, the risk falls sharply and the bars update. This shows the page responds the way a clinician would expect.
+## 3. n8n agent
 
-## 2. FastAPI (about 2 min)
+The third front end is an AI agent, built in N eight N. A chat window feeds an agent. The agent uses a small language model that runs right here on my laptop through Ollama. It has some memory, and two tools that call the same FastAPI service.
 
-[Switch to the 8000/docs tab.]
+I chose a local model for privacy. No case text leaves this computer, and there's no account or API key involved. And the key rule is this: the language model never makes the prediction. It only turns text into fields, and explains the result. The number always comes from the validated LightGBM model, through the API.
 
-Streamlit is for people. For other software, the same model is served through a FastAPI service. This is its automatic documentation page.
+So let me describe a patient in plain English. A seventy eight year old woman, metastatic cancer, coma score forty four, blood pressure fifty five, and so on. The local model takes a little while to answer, so bear with it.
 
-[Open GET /health, Try it out, Execute.]
+And there it is. The agent pulled out the fields, called the API, and answered with about eighty eight percent. That matches the API result exactly. It lists the main drivers, tells me which optional fields the model didn't have, and ends with the advisory notice.
 
-The health check confirms the service is up and the model loads.
+Because the agent has memory, I can ask a follow up. What if her blood pressure was ninety five, and her coma score was zero?
 
-[Open GET /model-info, Execute.]
+It calls the API again, and the risk falls to about sixty five percent.
 
-Model-info reports what the model is: the inputs, the test AUC of 0.785, the Brier score of 0.188, the published SUPPORT benchmark of 0.79, and the disclaimer.
+Now, an honest limitation. Let me give it an incomplete description. A sixty five year old man with sepsis, and no cancer. That's all.
 
-[Open POST /predict, Try it out, paste patient C, Execute.]
+It still gave me an answer, about thirty two percent, even though I never mentioned blood pressure, heart rate, breathing rate, or temperature. The small model filled those required fields with its own assumed values, and the reply doesn't show them. That's a real weakness. The API catches impossible values, but not plausible guesses. For real use, I'd want a larger model, or a fixed pipeline that refuses to score when required fields are missing.
 
-Now a prediction. I send the day-3 fields for the same higher-risk patient as JSON. The response gives the risk, about 0.88, the study average of 0.468, the top eight drivers with their direction, and the advisory notice.
+## 4. Close
 
-[Add "crea": 4.0, "pafi": 150, "alb": 2.2 to patient E, Execute.]
+So, to wrap up. One validated model, and three ways to use it. A Streamlit page for people, a FastAPI service with input checks and tests for software, and a local N eight N agent for plain language. All the code, the instructions, and the A I use declaration are in my GitHub repository. I used Claude Code as a coding assistant, and the declaration explains how. Thanks for watching.
 
-Lab values are optional. Here I add creatinine, oxygenation and albumin to a heart-failure patient, and the estimate changes. If a value is missing, it is treated as missing, exactly as in training.
-
-[Paste the bad request: age 5, coma score 150, Execute.]
-
-Finally, the guardrail. I send an age of 5 and a coma score of 150, which are impossible for this model. The API returns HTTP 422 and rejects the request before it reaches the model. Bad input can never produce a silent, misleading prediction. The service is covered by 14 automated tests.
-
-## 3. n8n agent (about 2 min)
-
-[Switch to the n8n tab and show the workflow canvas.]
-
-The third front end is an AI agent built in n8n. Here is the design. A chat window feeds an AI agent, which uses a local language model, Qwen 2.5 seven-billion, running on my own computer through Ollama. It has memory and two tools that call the same FastAPI service.
-
-I chose a local model for privacy: no case text leaves the computer, and no account or API key is needed.
-
-The key design rule: the language model never predicts. It only turns text into fields and explains the result. The number always comes from the validated LightGBM model through the API.
-
-[Click Open chat, paste the patient C description, send.]
-
-I'll describe the patient in plain English: a 78-year-old woman with metastatic cancer, a coma score of 44, a blood pressure of 55, and so on.
-
-[Wait for the reply.]
-
-The agent extracts the fields, calls the API, and answers: about 88 percent, matching the API result exactly. It lists the values it sent, so I can check them, gives the main drivers, and ends with the advisory notice.
-
-[Type: What if her mean blood pressure was 95 and coma score 0?]
-
-Because the agent has memory, I can ask a follow-up. It calls the API again and the risk falls.
-
-[Type: 65 year old man with sepsis, no cancer.]
-
-Now an honest limitation. I give it an incomplete description. The small seven-billion model sometimes fills the gaps with made-up values. The API's range check rejects them, and the agent reports the rejection. That is exactly why the validation layer exists. For real use, I would use a larger model or a fixed extract-validate-call pipeline.
-
-## 4. Close (about 30 s)
-
-[Return to the Streamlit tab or the GitHub repo.]
-
-To summarise: one validated model, three ways to use it. A Streamlit page for people, a FastAPI service with input validation and tests for software, and a local n8n agent for plain-language use.
-
-All the code, the instructions and the AI-use declaration are in my GitHub repository. Claude Code was used as a coding assistant, and the declaration describes how.
-
-Thank you for watching.
-
----
-
-## Tips for recording
-* Do one dry run; the first n8n reply is slow if the model is cold, so edit out waiting time or send the warm-up message beforehand.
-* Zoom the browser to 125 percent so text is readable.
-* If n8n or Ollama misbehaves during recording, pause and fix it; do not improvise around it. Backups: `docs/demo/api_demo.gif`, `n8n_chat_demo.png`, `n8n_workflow_design.png`.
-* Do not show the Colab scratch tab, your email, or other browser tabs.
